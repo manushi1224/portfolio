@@ -5,30 +5,30 @@ import heroIllustration from "@/app/assets/hero-illustration.png";
 
 function HeroSection() {
   return (
-    <section className="min-h-screen flex items-center justify-between py-20 lg:py-0 px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl w-full flex items-center justify-between">
+    <section className="relative min-h-screen flex flex-col justify-center py-16 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:py-0 lg:px-8">
+      <div className="mx-auto max-w-7xl w-full flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
         {/* Left side: Name & role (asymmetric positioning) */}
-        <div className="flex-1 flex flex-col justify-center">
+        <div className="flex-1 flex flex-col justify-center w-full">
           <div className="mb-8">
             <p className="text-sm font-mono text-gray-500 mb-4 uppercase tracking-wide">
               Full-Stack Developer
             </p>
-            <h1 className="text-6xl lg:text-7xl font-display font-bold text-black leading-tight mb-6">
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold text-black leading-tight mb-6">
               Manushi
               <br />
               <span className="text-accent-primary">Oza</span>
             </h1>
-            <p className="text-lg lg:text-xl text-gray-600 max-w-lg leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-lg leading-relaxed">
               2+ years building scalable web applications with React, Go, Node.js, 
               and SQL. Specialized in REST APIs, semantic search, and production-ready solutions.
             </p>
           </div>
 
           {/* CTA buttons (horizontal, minimal) */}
-          <div className="flex flex-col sm:flex-row gap-4 mt-8">
+          <div className="flex flex-col gap-4 mt-8 sm:flex-row sm:items-center">
             <Link
               href="#work"
-              className="inline-flex items-center justify-center px-6 py-3 bg-accent-primary text-white font-display font-semibold rounded-lg hover:bg-accent-secondary hover:text-white transition-colors duration-200 group max-w-fit"
+              className="inline-flex w-full items-center justify-center px-6 py-3 bg-accent-primary text-white font-display font-semibold rounded-lg hover:bg-accent-secondary hover:text-white transition-colors duration-200 group max-w-fit sm:w-auto"
             >
               View My Work
               <svg className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -37,7 +37,7 @@ function HeroSection() {
             </Link>
             <Link
               href="#contact"
-              className="inline-flex items-center justify-center px-6 py-3 border-2 border-black text-black font-display font-semibold rounded-lg hover:bg-black hover:text-white transition-colors duration-200 max-w-fit"
+              className="inline-flex w-full items-center justify-center px-6 py-3 border-2 border-black text-black font-display font-semibold rounded-lg hover:bg-black hover:text-white transition-colors duration-200 max-w-fit sm:w-auto"
             >
               Get in Touch
             </Link>
@@ -88,7 +88,7 @@ function HeroSection() {
       </div>
 
       {/* Scroll indicator (bottom center) */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2">
+      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 hidden lg:flex flex-col items-center gap-2">
         <p className="text-xs text-gray-400 font-mono">Scroll to explore</p>
         <div className="animate-bounce">
           <svg
