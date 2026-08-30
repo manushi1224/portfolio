@@ -9,7 +9,7 @@ const AboutSection = (props: Props) => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
         {/* Image */}
         <div className="flex justify-center lg:order-1">
-          <div className="relative w-64 h-64 lg:w-80 lg:h-80 rounded-2xl overflow-hidden border border-gray-200 shadow-lg">
+          <div className="relative w-64 h-64 lg:w-96 lg:h-96 rounded-2xl overflow-hidden">
             <Image
               src={image}
               fill

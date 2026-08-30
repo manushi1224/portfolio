@@ -28,7 +28,7 @@ function HeroSection() {
           <div className="flex flex-col sm:flex-row gap-4 mt-8">
             <Link
               href="#work"
-              className="inline-flex items-center justify-center px-6 py-3 bg-accent-primary text-white font-display font-semibold rounded-lg hover:bg-accent-secondary transition-colors duration-200 group max-w-fit"
+              className="inline-flex items-center justify-center px-6 py-3 bg-accent-primary text-white font-display font-semibold rounded-lg hover:bg-accent-secondary hover:text-white transition-colors duration-200 group max-w-fit"
             >
               View My Work
               <svg className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -74,12 +74,12 @@ function HeroSection() {
         </div>
 
         {/* Right side: Illustration seamlessly blended */}
-        <div className="hidden lg:flex flex-1 justify-end relative h-full -mr-24">
+        <div className="hidden lg:flex flex-1 justify-center relative h-full -mr-24">
           <Image 
             src={heroIllustration}
             alt="Developer working on laptop with plants and coffee" 
-            className="h-full w-auto object-contain object-right"
-            width={700}
+            className="h-full w-auto object-contain object-left-top"
+            width={500}
             height={800}
             priority
             quality={95}

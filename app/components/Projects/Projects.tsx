@@ -26,8 +26,8 @@ const projects: Project[] = [
     category: "featured",
     title: "Blog Breeze",
     description: "A modern full-stack blogging platform with dynamic content management, secure authentication, and a responsive reading experience.",
-    image: bookthetic,
-    github: "https://github.com/manushi1224/graphql-blogapp",
+    image: blogBreeze,
+    github: "https://blogbreeze-graphql.vercel.app/",
     tags: ["Next.js", "GraphQL", "Headless CMS", "JWT"],
     highlights: [
       "Secure JWT-based authentication and session management",
@@ -41,7 +41,7 @@ const projects: Project[] = [
     title: "GreenThumb",
     description: "A scalable e-commerce solution with semantic search-driven product discovery, intelligent recommendation systems, and automated data ingestion.",
     image: greenThumb,
-    github: "https://github.com/manushi1224",
+    github: "https://green-thumb-seven.vercel.app/",
     tags: ["Go", "React", "REST APIs", "MySQL", "Semantic Search"],
     highlights: [
       "Built scalable Go services for product data ingestion and processing",
@@ -220,7 +220,7 @@ const Projects = () => {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 px-4 py-3 bg-accent-primary text-white font-display font-semibold rounded-lg hover:bg-accent-secondary transition-colors text-center text-base"
+                      className="flex-1 px-4 py-3 bg-accent-primary text-white font-display font-semibold rounded-lg hover:bg-accent-secondary hover:text-white transition-colors text-center text-base"
                     >
                       GitHub
                     </Link>

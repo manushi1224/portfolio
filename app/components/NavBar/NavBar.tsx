@@ -56,7 +56,7 @@ function NavBar() {
           <li>
             <Link
               href="#contact"
-              className="ml-4 px-6 py-2 bg-accent-primary text-white rounded-lg font-display font-semibold hover:bg-accent-secondary transition-colors duration-200"
+              className="ml-4 px-6 py-2 bg-accent-primary text-white rounded-lg font-display font-semibold hover:bg-accent-secondary hover:text-white transition-colors duration-200"
             >
               Contact
             </Link>
@@ -79,7 +79,7 @@ function NavBar() {
         </Link>
         <Link
           href="#contact"
-          className="block px-3 py-2 bg-accent-primary text-white rounded-lg font-display font-semibold hover:bg-accent-secondary transition-colors"
+          className="block px-3 py-2 bg-accent-primary text-white rounded-lg font-display font-semibold hover:bg-accent-secondary hover:text-white transition-colors"
         >
           Contact
         </Link>
