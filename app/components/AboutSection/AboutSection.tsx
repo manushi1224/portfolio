@@ -5,47 +5,64 @@ type Props = {};
 
 const AboutSection = (props: Props) => {
   return (
-    <div className="space-y-10 p-10 lg:p-24">
-      {/* <h2 className="text-5xl ps-24 font-semibold bg-gradient-to-r from-primary-300 to-accent-400 inline-block text-transparent bg-clip-text">
-        About Me
-      </h2> */}
-      <div className="flex-col lg:flex-row flex justify-center gap-20">
-        <div className="grid place-content-center">
-          <Image
-            src={image}
-            width={300}
-            height={300}
-            alt="manushi-image"
-            className="object-cover lg:w-[25rem] lg:h-[25rem]"
-          ></Image>
+    <section className="container-md">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        {/* Image */}
+        <div className="flex justify-center lg:order-1">
+          <div className="relative w-64 h-64 lg:w-80 lg:h-80 rounded-2xl overflow-hidden border border-gray-200 shadow-lg">
+            <Image
+              src={image}
+              fill
+              alt="Manushi Oza"
+              className="object-cover"
+              priority
+            />
+          </div>
         </div>
-        <div className="lg:w-[50%] grid place-content-center text-justify gap-4 lg:gap-8">
-          <h2 className=" text-xl lg:text-3xl ">
-            Yep thats me, youre probably wondering how I ended up in this
-            situation...
-          </h2>
-          <span className="tracking-wide">
-            Well Hello! I&apos;m Manushi Oza, a dedicated and enthusiastic
-            individual with a passion for Full Stack Development. I&apos;m
-            currently pursuing a Bachelor&apos;s degree in Computer Engineering
-            at LJ University.
-          </span>
-          <span>
-            In addition to my studies, I am currently working as a Full Stack
-            Intern at 200OK Solutions. This role allows me to apply what
-            I&apos;ve learned in a real-world setting, tackling challenges and
-            contributing to exciting projects.
-          </span>
-          <span>
-            Balancing my academic and professional life has taught me the
-            importance of time management, teamwork, and continuous learning.
-            I&apos;m always eager to take on new challenges and expand my
-            knowledge, and I believe that my current experiences are laying a
-            strong foundation for a successful career in Software Engineering.
-          </span>
+
+        {/* Content */}
+        <div className="space-y-6 lg:order-2">
+          <div>
+            <h2 className="text-4xl lg:text-5xl font-display font-bold text-black mb-2">
+              About Me
+            </h2>
+            <div className="w-16 h-1 bg-accent-primary rounded-full"></div>
+          </div>
+
+          <p className="text-lg text-gray-600 leading-relaxed">
+            I&apos;m a <span className="font-semibold text-black">Full-Stack Developer</span> with 
+            2+ years of experience building scalable web applications. I specialize in 
+            React, Next.js, Node.js, Go, and SQL. Currently working at 
+            <span className="font-semibold"> 200OK Solutions</span> on personalized 
+            e-commerce platforms and news aggregation services.
+          </p>
+
+          <p className="text-gray-600 leading-relaxed">
+            I&apos;m passionate about designing REST APIs, building backend services, 
+            and implementing AI-assisted features. My work focuses on semantic search, 
+            vector embeddings, and creating production-ready solutions that scale.
+          </p>
+
+          <p className="text-gray-600 leading-relaxed">
+            I&apos;m skilled at collaborating across teams, leading feature development, 
+            optimizing performance, and delivering secure, maintainable code. I hold a 
+            B.E. in Computer Engineering from LJ University with a CGPA of 9.05.
+          </p>
+
+          <div className="pt-4">
+            <a
+              href="#work"
+              className="inline-flex items-center text-accent-primary font-display font-semibold hover:text-accent-secondary transition-colors"
+            >
+              See my featured work
+              <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

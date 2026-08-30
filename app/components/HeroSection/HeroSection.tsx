@@ -1,36 +1,112 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Github, LinkedIn, Mail } from "../ui/SocialSvgs";
+import heroIllustration from "@/app/assets/hero-illustration.png";
 
 function HeroSection() {
   return (
-    <div className="relative px-6 lg:px-8 pb-6">
-      <div className="mx-auto max-w-7xl py-32 sm:py-48 lg:py-52 flex justify-center">
-        <div className="text-center flex flex-col gap-2">
-          <h1 className="text-4xl font-bold text-white sm:text-7xl uppercase tracking-wider font-accent">
-            Manushi Oza
-          </h1>
-          <p className="mt-6 text-lg leading-8 text-gray-300 font-body max-w-3xl tracking-wide">
-            I&apos;m an Aspiring Software Engineer from Ahmedabad, India.
-            I&apos;m a Full Stack Developer with a passion for Frontend
-            Development. I love to create beautiful and responsive websites.
-          </p>
-          <div className="flex justify-center gap-x-6 mt-8">
-            <Link href="https://github.com/manushi1224" target="_blank">
+    <section className="min-h-screen flex items-center justify-between py-20 lg:py-0 px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl w-full flex items-center justify-between">
+        {/* Left side: Name & role (asymmetric positioning) */}
+        <div className="flex-1 flex flex-col justify-center">
+          <div className="mb-8">
+            <p className="text-sm font-mono text-gray-500 mb-4 uppercase tracking-wide">
+              Full-Stack Developer
+            </p>
+            <h1 className="text-6xl lg:text-7xl font-display font-bold text-black leading-tight mb-6">
+              Manushi
+              <br />
+              <span className="text-accent-primary">Oza</span>
+            </h1>
+            <p className="text-lg lg:text-xl text-gray-600 max-w-lg leading-relaxed">
+              2+ years building scalable web applications with React, Go, Node.js, 
+              and SQL. Specialized in REST APIs, semantic search, and production-ready solutions.
+            </p>
+          </div>
+
+          {/* CTA buttons (horizontal, minimal) */}
+          <div className="flex flex-col sm:flex-row gap-4 mt-8">
+            <Link
+              href="#work"
+              className="inline-flex items-center justify-center px-6 py-3 bg-accent-primary text-white font-display font-semibold rounded-lg hover:bg-accent-secondary transition-colors duration-200 group max-w-fit"
+            >
+              View My Work
+              <svg className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </Link>
+            <Link
+              href="#contact"
+              className="inline-flex items-center justify-center px-6 py-3 border-2 border-black text-black font-display font-semibold rounded-lg hover:bg-black hover:text-white transition-colors duration-200 max-w-fit"
+            >
+              Get in Touch
+            </Link>
+          </div>
+
+          {/* Social links (horizontal, on the left) */}
+          <div className="flex gap-6 mt-12">
+            <Link
+              href="https://github.com/manushi1224"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-500 hover:text-accent-primary transition-colors duration-200"
+              aria-label="GitHub"
+            >
               <Github />
             </Link>
             <Link
               href="https://www.linkedin.com/in/manushi-oza-704594231/"
               target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-500 hover:text-accent-primary transition-colors duration-200"
+              aria-label="LinkedIn"
             >
               <LinkedIn />
             </Link>
-            <Link href="mailto:manushi2003@gmail.com">
+            <Link
+              href="mailto:manushi2003@gmail.com"
+              className="text-gray-500 hover:text-accent-primary transition-colors duration-200"
+              aria-label="Email"
+            >
               <Mail />
             </Link>
           </div>
         </div>
+
+        {/* Right side: Illustration seamlessly blended */}
+        <div className="hidden lg:flex flex-1 justify-end relative h-full -mr-24">
+          <Image 
+            src={heroIllustration}
+            alt="Developer working on laptop with plants and coffee" 
+            className="h-full w-auto object-contain object-right"
+            width={700}
+            height={800}
+            priority
+            quality={95}
+          />
+        </div>
       </div>
-    </div>
+
+      {/* Scroll indicator (bottom center) */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2">
+        <p className="text-xs text-gray-400 font-mono">Scroll to explore</p>
+        <div className="animate-bounce">
+          <svg
+            className="w-5 h-5 text-gray-400"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M19 14l-7 7m0 0l-7-7m7 7V3"
+            />
+          </svg>
+        </div>
+      </div>
+    </section>
   );
 }
 

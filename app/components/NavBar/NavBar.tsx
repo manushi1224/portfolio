@@ -10,68 +10,79 @@ function NavBar() {
   };
 
   return (
-    <nav className="w-full bg-background-200 bg-opacity-15 backdrop-filter backdrop-blur-lg rounded-xl sticky top-0 py-4 px-6">
-      <div className="flex justify-between items-center">
+    <nav className="w-full bg-white border-b border-gray-200 sticky top-0 z-40 py-4 px-6">
+      <div className="max-w-7xl mx-auto flex justify-between items-center">
         <Link href="/">
-          <span className="text-3xl font-bold tracking-wide font-accent">
-            Manushi<span className="text-white"> Oza</span>
+          <span className="text-2xl font-display font-bold text-black">
+            Manushi <span className="text-accent-primary">Oza</span>
           </span>
         </Link>
+        
         <div className="md:hidden">
-          <button onClick={toggleMenu} className="text-3xl focus:outline-none">
-            &#9776;
+          <button 
+            onClick={toggleMenu} 
+            className="text-2xl focus:outline-none text-black"
+            aria-label="Toggle menu"
+          >
+            {isOpen ? "✕" : "☰"}
           </button>
         </div>
-        <ul className="hidden md:flex space-x-10 text-lg font-medium">
+        
+        <ul className="hidden md:flex items-center space-x-2">
           <li>
-            <a href="#about" className="py-2 md:py-0">
+            <Link 
+              href="#about" 
+              className="px-3 py-2 text-gray-600 hover:text-accent-primary transition-colors duration-200 font-medium"
+            >
               About
-            </a>
-          </li>
-          {/* <li>
-            <a href="#services" className="py-2 md:py-0">Services</a>
-          </li> */}
-          <li>
-            <a href="#work" className="py-2 md:py-0">
-              My Work
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#skills" className="py-2 md:py-0">
-              My Skills
-            </a>
+            <Link 
+              href="#work" 
+              className="px-3 py-2 text-gray-600 hover:text-accent-primary transition-colors duration-200 font-medium"
+            >
+              Work
+            </Link>
           </li>
           <li>
-            <a
+            <Link 
+              href="#skills" 
+              className="px-3 py-2 text-gray-600 hover:text-accent-primary transition-colors duration-200 font-medium"
+            >
+              Stack
+            </Link>
+          </li>
+          <li>
+            <Link
               href="#contact"
-              className="bg-accent-200 px-8 py-2 rounded-lg text-background-800"
+              className="ml-4 px-6 py-2 bg-accent-primary text-white rounded-lg font-display font-semibold hover:bg-accent-secondary transition-colors duration-200"
             >
               Contact
-            </a>
+            </Link>
           </li>
         </ul>
       </div>
+      
+      {/* Mobile menu */}
       <div
-        className={`flex-col md:hidden ${
-          isOpen ? "flex" : "hidden"
-        } mt-4 space-y-2 text-lg font-medium`}
+        className={`md:hidden mt-4 space-y-2 ${isOpen ? "flex flex-col" : "hidden"}`}
       >
-        <a href="#about" className="py-2">
+        <Link href="#about" className="block px-3 py-2 text-gray-600 hover:text-accent-primary transition-colors">
           About
-        </a>
-        {/* <a href="#services" className="py-2">Services</a> */}
-        <a href="#work" className="py-2">
-          My Work
-        </a>
-        <a href="#skills" className="py-2">
-          My Skills
-        </a>
-        <a
+        </Link>
+        <Link href="#work" className="block px-3 py-2 text-gray-600 hover:text-accent-primary transition-colors">
+          Work
+        </Link>
+        <Link href="#skills" className="block px-3 py-2 text-gray-600 hover:text-accent-primary transition-colors">
+          Stack
+        </Link>
+        <Link
           href="#contact"
-          className="bg-accent-200 px-8 py-2 rounded-lg text-background-800"
+          className="block px-3 py-2 bg-accent-primary text-white rounded-lg font-display font-semibold hover:bg-accent-secondary transition-colors"
         >
           Contact
-        </a>
+        </Link>
       </div>
     </nav>
   );
