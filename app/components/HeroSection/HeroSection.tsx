@@ -5,7 +5,7 @@ import heroIllustration from "@/app/assets/hero-illustration.png";
 
 function HeroSection() {
   return (
-    <section className="relative min-h-screen flex flex-col justify-center py-16 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:py-0 lg:px-8">
+    <section className="relative overflow-x-clip min-h-screen flex flex-col justify-center py-16 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:py-0 lg:px-8">
       <div className="mx-auto max-w-7xl w-full flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
         {/* Left side: Name & role (asymmetric positioning) */}
         <div className="flex-1 flex flex-col justify-center w-full">
@@ -74,11 +74,11 @@ function HeroSection() {
         </div>
 
         {/* Right side: Illustration seamlessly blended */}
-        <div className="hidden lg:flex flex-1 justify-center relative h-full -mr-24">
+        <div className="hidden lg:flex flex-1 justify-end relative h-full">
           <Image 
             src={heroIllustration}
             alt="Developer working on laptop with plants and coffee" 
-            className="h-full w-auto object-contain object-left-top"
+            className="h-auto max-h-[80vh] w-full max-w-lg object-contain"
             width={500}
             height={800}
             priority
