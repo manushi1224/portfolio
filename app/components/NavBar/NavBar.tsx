@@ -1,9 +1,61 @@
 "use client";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+
+const NAV_ITEMS = [
+  { id: "about", label: "About" },
+  { id: "work", label: "Work" },
+  { id: "skills", label: "Stack" },
+  { id: "experience", label: "Experience" },
+] as const;
+
+const SECTION_IDS = [...NAV_ITEMS.map((item) => item.id), "contact"] as const;
 
 function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
+
+  useEffect(() => {
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
+
+    if (elements.length === 0) return;
+
+    const visibleIds = new Set<string>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleIds.add(entry.target.id);
+          } else {
+            visibleIds.delete(entry.target.id);
+          }
+        });
+
+        if (visibleIds.size > 0) {
+          // Pick the section matching document order among those currently intersecting the viewport band
+          const current = SECTION_IDS.find((id) => visibleIds.has(id));
+          if (current) setActiveSection(current);
+        } else {
+          // Clear highlight when scrolled back above the first section (Hero)
+          const firstSection = elements[0];
+          if (firstSection && firstSection.getBoundingClientRect().top > window.innerHeight * 0.25) {
+            setActiveSection("");
+          }
+        }
+      },
+      {
+        rootMargin: "-20% 0px -55% 0px",
+        threshold: 0,
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -33,42 +85,38 @@ function NavBar() {
         </div>
         
         <ul className="hidden md:flex items-center space-x-2">
-          <li>
-            <Link 
-              href="#about" 
-              className="px-3 py-2 text-gray-600 hover:text-accent-primary transition-colors duration-200 font-medium"
-            >
-              About
-            </Link>
-          </li>
-          <li>
-            <Link 
-              href="#work" 
-              className="px-3 py-2 text-gray-600 hover:text-accent-primary transition-colors duration-200 font-medium"
-            >
-              Work
-            </Link>
-          </li>
-          <li>
-            <Link 
-              href="#skills" 
-              className="px-3 py-2 text-gray-600 hover:text-accent-primary transition-colors duration-200 font-medium"
-            >
-              Stack
-            </Link>
-          </li>
-          <li>
-            <Link 
-              href="#experience" 
-              className="px-3 py-2 text-gray-600 hover:text-accent-primary transition-colors duration-200 font-medium"
-            >
-              Experience
-            </Link>
-          </li>
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <li key={item.id}>
+                <Link
+                  href={`#${item.id}`}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`relative px-3 py-2 transition-colors duration-200 font-medium ${
+                    isActive
+                      ? "text-accent-primary font-semibold"
+                      : "text-gray-600 hover:text-accent-primary"
+                  }`}
+                >
+                  {item.label}
+                  <span
+                    className={`absolute left-3 right-3 -bottom-1 h-0.5 rounded-full bg-accent-primary transition-opacity duration-200 ${
+                      isActive ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                </Link>
+              </li>
+            );
+          })}
           <li>
             <Link
               href="#contact"
-              className="ml-4 px-6 py-2 bg-accent-primary text-white rounded-lg font-display font-semibold hover:bg-accent-secondary hover:text-white transition-colors duration-200"
+              aria-current={activeSection === "contact" ? "location" : undefined}
+              className={`ml-4 px-6 py-2 bg-accent-primary text-white rounded-lg font-display font-semibold hover:bg-accent-secondary hover:text-white transition-all duration-200 ${
+                activeSection === "contact"
+                  ? "ring-2 ring-accent-primary ring-offset-2"
+                  : ""
+              }`}
             >
               Contact
             </Link>
@@ -80,22 +128,31 @@ function NavBar() {
       <div
         className={`md:hidden mt-4 space-y-2 ${isOpen ? "flex flex-col" : "hidden"}`}
       >
-        <Link href="#about" onClick={closeMenu} className="block px-3 py-2 text-gray-600 hover:text-accent-primary transition-colors">
-          About
-        </Link>
-        <Link href="#work" onClick={closeMenu} className="block px-3 py-2 text-gray-600 hover:text-accent-primary transition-colors">
-          Work
-        </Link>
-        <Link href="#skills" onClick={closeMenu} className="block px-3 py-2 text-gray-600 hover:text-accent-primary transition-colors">
-          Stack
-        </Link>
-        <Link href="#experience" onClick={closeMenu} className="block px-3 py-2 text-gray-600 hover:text-accent-primary transition-colors">
-          Experience
-        </Link>
+        {NAV_ITEMS.map((item) => {
+          const isActive = activeSection === item.id;
+          return (
+            <Link
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={closeMenu}
+              aria-current={isActive ? "location" : undefined}
+              className={`block px-3 py-2 rounded-lg transition-colors ${
+                isActive
+                  ? "text-accent-primary font-semibold bg-accent-primary/5"
+                  : "text-gray-600 hover:text-accent-primary"
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
         <Link
           href="#contact"
           onClick={closeMenu}
-          className="block px-3 py-2 bg-accent-primary text-white rounded-lg font-display font-semibold hover:bg-accent-secondary hover:text-white transition-colors"
+          aria-current={activeSection === "contact" ? "location" : undefined}
+          className={`block px-3 py-2 bg-accent-primary text-white rounded-lg font-display font-semibold hover:bg-accent-secondary hover:text-white transition-colors ${
+            activeSection === "contact" ? "ring-2 ring-accent-primary ring-offset-2" : ""
+          }`}
         >
           Contact
         </Link>

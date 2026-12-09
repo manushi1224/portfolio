@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mail, MailOpen } from "lucide-react";
+import FadeUp from "../ui/FadeUp";
 
 function ContactSection() {
   return (
@@ -93,7 +94,8 @@ function ContactSection() {
             
             {/* Main content box */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 text-center space-y-6 shadow-lg">
+              <FadeUp>
+                <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 text-center space-y-6 shadow-lg">
                 <div className="w-16 h-16 mx-auto rounded-2xl bg-accent-primary/10 text-accent-primary flex items-center justify-center">
                   <MailOpen className="w-8 h-8" aria-hidden="true" />
                 </div>
@@ -111,7 +113,8 @@ function ContactSection() {
                 >
                   Send Email
                 </Link>
-              </div>
+                </div>
+              </FadeUp>
             </div>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import React from "react";
+import FadeUp from "../ui/FadeUp";
 
 const Experience = () => {
   const experiences = [
@@ -53,7 +54,8 @@ const Experience = () => {
             <div className="hidden md:block absolute left-[-9px] top-8 w-5 h-5 bg-accent-primary rounded-full border-4 border-white"></div>
 
             {/* Content */}
-            <div className="md:ml-12 p-6 border border-gray-200 rounded-2xl hover:border-accent-primary hover:shadow-lg transition-all duration-300 bg-white">
+            <FadeUp>
+              <div className="md:ml-12 p-6 border border-gray-200 rounded-2xl hover:border-accent-primary hover:shadow-lg transition-all duration-300 bg-white">
               <div className="mb-4">
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
                   <h3 className="text-2xl font-display font-bold text-black">
@@ -100,7 +102,8 @@ const Experience = () => {
                   </span>
                 ))}
               </div>
-            </div>
+              </div>
+            </FadeUp>
           </div>
         ))}
       </div>

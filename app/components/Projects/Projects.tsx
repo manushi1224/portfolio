@@ -5,6 +5,7 @@ import greenThumb from "@/app/assets/green-thumb.png";
 import { CalendarCheck, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import FadeUp from "../ui/FadeUp";
 
 interface Project {
   id: string;
@@ -142,11 +143,11 @@ const Projects = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          {featuredProjects.map((project) => (
-            <div
-              key={project.id}
-              className="flex flex-col group rounded-2xl overflow-hidden border border-gray-200 hover:border-accent-primary transition-all duration-300 hover:shadow-2xl bg-white"
-            >
+          {featuredProjects.map((project, index) => (
+            <FadeUp key={project.id} delayMs={index * 60} className="h-full">
+              <div
+                className="h-full flex flex-col group rounded-2xl overflow-hidden border border-gray-200 hover:border-accent-primary transition-all duration-300 hover:shadow-2xl bg-white"
+              >
               {/* Large Project Image */}
               <div className="relative aspect-video overflow-hidden bg-gray-100 h-96">
                 <Image
@@ -243,7 +244,8 @@ const Projects = () => {
                   )}
                 </div>
               </div>
-            </div>
+              </div>
+            </FadeUp>
           ))}
         </div>
       </div>
@@ -264,11 +266,11 @@ const Projects = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {professionalProjects.map((project) => (
-              <div
-                key={project.id}
-                className="flex flex-col group p-7 rounded-xl border border-gray-200 hover:border-accent-primary transition-all duration-300 hover:shadow-lg bg-white"
-              >
+            {professionalProjects.map((project, index) => (
+              <FadeUp key={project.id} delayMs={index * 60} className="h-full">
+                <div
+                  className="h-full flex flex-col group p-7 rounded-xl border border-gray-200 hover:border-accent-primary transition-all duration-300 hover:shadow-lg bg-white"
+                >
                 {/* Professional Label */}
                 <div className="mb-3">
                   <span className="inline-block px-2 py-1 bg-gray-100 text-gray-600 text-xs font-semibold uppercase tracking-wide rounded">
@@ -309,7 +311,8 @@ const Projects = () => {
                     </div>
                   ))}
                 </div>
-              </div>
+                </div>
+              </FadeUp>
             ))}
           </div>
         </div>
@@ -328,11 +331,11 @@ const Projects = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {otherProjects.map((project) => (
-              <div
-                key={project.id}
-                className="flex flex-col group rounded-lg border border-gray-200 hover:border-accent-primary transition-all duration-300 overflow-hidden hover:shadow-md bg-white"
-              >
+            {otherProjects.map((project, index) => (
+              <FadeUp key={project.id} delayMs={index * 60} className="h-full">
+                <div
+                  className="h-full flex flex-col group rounded-lg border border-gray-200 hover:border-accent-primary transition-all duration-300 overflow-hidden hover:shadow-md bg-white"
+                >
                 {/* Image or Branded Placeholder */}
                 {project.image ? (
                   <div className="relative aspect-video overflow-hidden bg-gray-100">
@@ -410,7 +413,8 @@ const Projects = () => {
                     </Link>
                   )}
                 </div>
-              </div>
+                </div>
+              </FadeUp>
             ))}
           </div>
         </div>

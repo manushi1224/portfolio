@@ -5,10 +5,10 @@ import heroIllustration from "@/app/assets/hero-illustration.png";
 
 function HeroSection() {
   return (
-    <section className="relative overflow-x-clip min-h-screen flex flex-col justify-center py-16 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:py-0 lg:px-8">
-      <div className="mx-auto max-w-7xl w-full flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
-        {/* Left side: Name & role (asymmetric positioning) */}
-        <div className="flex-1 flex flex-col justify-center w-full">
+    <section className="relative overflow-x-clip min-h-screen flex flex-col justify-center py-10 sm:py-14 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:py-0 lg:px-8">
+      <div className="mx-auto max-w-7xl w-full flex flex-col gap-6 lg:gap-10 lg:flex-row lg:items-center lg:justify-between">
+        {/* Left side: Name & role (below illustration on mobile) */}
+        <div className="order-2 lg:order-1 flex-1 flex flex-col justify-center w-full">
           <div className="mb-8">
             <p className="text-sm font-mono text-gray-500 mb-4 uppercase tracking-wide">
               Full-Stack Developer
@@ -73,12 +73,12 @@ function HeroSection() {
           </div>
         </div>
 
-        {/* Right side: Illustration seamlessly blended */}
-        <div className="hidden lg:flex flex-1 justify-end relative h-full">
+        {/* Illustration: shrunken above heading on mobile, full right-side on lg+ */}
+        <div className="order-1 lg:order-2 flex justify-center lg:flex-1 lg:justify-end relative lg:h-full">
           <Image 
             src={heroIllustration}
             alt="Developer working on laptop with plants and coffee" 
-            className="h-auto max-h-[80vh] w-full max-w-lg object-contain"
+            className="w-44 sm:w-56 lg:w-full lg:max-w-lg lg:max-h-[80vh] h-auto object-contain"
             width={500}
             height={800}
             priority
