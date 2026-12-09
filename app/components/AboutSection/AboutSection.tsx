@@ -31,7 +31,7 @@ const AboutSection = (props: Props) => {
 
           <p className="text-lg text-gray-600 leading-relaxed">
             I&apos;m a <span className="font-semibold text-black">Full-Stack Developer</span> with 
-            2+ years of experience building scalable web applications. I specialize in 
+            3 years of experience building scalable web applications. I specialize in 
             React, Next.js, Node.js, Go, and SQL. Currently working at 
             <span className="font-semibold"> 200OK Solutions</span> on personalized 
             e-commerce platforms and news aggregation services.

@@ -30,7 +30,7 @@ export default function Home() {
         </div>
         
         {/* Experience Section */}
-        <div className="section-padding bg-gray-50">
+        <div id="experience" className="section-padding bg-gray-50">
           <Experience />
         </div>
         

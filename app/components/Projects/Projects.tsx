@@ -1,8 +1,8 @@
 import blogBreeze from "@/app/assets/blogbreeze.png";
-import bookthetic from "@/app/assets/bookthetic.png";
 import chatify from "@/app/assets/chatify.png";
 import ems from "@/app/assets/ems.png";
 import greenThumb from "@/app/assets/green-thumb.png";
+import { CalendarCheck, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -10,7 +10,7 @@ interface Project {
   id: string;
   title: string;
   description: string;
-  image: any;
+  image?: any;
   github?: string;
   liveDemo?: string;
   tags: string[];
@@ -27,7 +27,8 @@ const projects: Project[] = [
     title: "Blog Breeze",
     description: "A modern full-stack blogging platform with dynamic content management, secure authentication, and a responsive reading experience.",
     image: blogBreeze,
-    github: "https://blogbreeze-graphql.vercel.app/",
+    liveDemo: "https://blogbreeze-graphql.vercel.app/",
+    github: "https://github.com/manushi1224/graphql-blogapp",
     tags: ["Next.js", "GraphQL", "Headless CMS", "JWT"],
     highlights: [
       "Secure JWT-based authentication and session management",
@@ -41,7 +42,8 @@ const projects: Project[] = [
     title: "GreenThumb",
     description: "A scalable e-commerce solution with semantic search-driven product discovery, intelligent recommendation systems, and automated data ingestion.",
     image: greenThumb,
-    github: "https://green-thumb-seven.vercel.app/",
+    liveDemo: "https://green-thumb-seven.vercel.app/",
+    github: "https://github.com/manushi1224/green-thumb",
     tags: ["Go", "React", "REST APIs", "MySQL", "Semantic Search"],
     highlights: [
       "Built scalable Go services for product data ingestion and processing",
@@ -109,7 +111,6 @@ const projects: Project[] = [
     category: "other",
     title: "Guest Booking & Activity Management System",
     description: "A customer-facing booking and itinerary management platform designed for hospitality operations.",
-    image: ems,
     tags: ["Full-Stack", "Real-Time", "Database Design"],
     highlights: [
       "Built customer booking and activity scheduling interface",
@@ -154,26 +155,17 @@ const Projects = () => {
                   fill
                   className="object-cover group-hover:scale-110 transition-transform duration-500"
                 />
-                {project.github && (
+                {(project.liveDemo || project.github) && (
                   <Link
-                    href={project.github}
+                    href={(project.liveDemo || project.github)!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 group-hover:bg-opacity-75 transition-all duration-300"
+                    aria-label={`Open ${project.title} ${project.liveDemo ? "live demo" : "on GitHub"}`}
+                    className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 group-hover:bg-opacity-65 transition-all duration-300"
                   >
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <svg
-                        fill="white"
-                        viewBox="0 0 92 92"
-                        className="w-20 h-20"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          clipRule="evenodd"
-                          d="m45.6097 21.0479c-14.2184 0-25.7347 11.4704-25.7347 25.6323 0 11.3423 7.3666 20.9224 17.5961 24.3187 1.2867.2243 1.7693-.5447 1.7693-1.2176 0-.6087-.0322-2.6273-.0322-4.774-6.4658 1.1855-8.1386-1.57-8.6533-3.0118-.2895-.7369-1.5441-3.0118-2.6378-3.6205-.9007-.4807-2.1875-1.6661-.0322-1.6982 2.0266-.032 3.4742 1.8584 3.9567 2.6273 2.3162 3.8769 6.0155 2.7875 7.4953 2.1147.2251-1.6661.9007-2.7875 1.6406-3.4283-5.726-.6408-11.7093-2.8516-11.7093-12.656 0-2.7875.9972-5.0944 2.6378-6.8887-.2574-.6408-1.1581-3.2681.2573-6.7926 0 0 2.1553-.6728 7.0771 2.6274 2.0587-.5768 4.2462-.8651 6.4336-.8651 2.1875 0 4.3749.2883 6.4337.8651 4.9218-3.3323 7.0771-2.6274 7.0771-2.6274 1.4154 3.5245.5146 6.1518.2573 6.7926 1.6406 1.7943 2.6378 4.0691 2.6378 6.8887 0 9.8364-6.0155 12.0152-11.7414 12.656.9328.801 1.737 2.3389 1.737 4.742 0 3.4283-.0321 6.1838-.0321 7.0488 0 .6729.4825 1.4739 1.7692 1.2176 10.1652-3.3963 17.5318-13.0084 17.5318-24.3187 0-14.1619-11.5163-25.6323-25.7347-25.6323z"
-                          fillRule="evenodd"
-                        />
-                      </svg>
+                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-display font-semibold text-sm shadow-lg">
+                      <ExternalLink className="w-4 h-4" />
+                      <span>{project.liveDemo ? "Open Live Demo" : "View on GitHub"}</span>
                     </div>
                   </Link>
                 )}
@@ -214,25 +206,39 @@ const Projects = () => {
                 </div>
 
                 {/* CTA Buttons */}
-                <div className="flex gap-3 pt-6 border-t border-gray-200">
-                  {project.github && (
-                    <Link
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 px-4 py-3 bg-accent-primary text-white font-display font-semibold rounded-lg hover:bg-accent-secondary hover:text-white transition-colors text-center text-base"
-                    >
-                      GitHub
-                    </Link>
-                  )}
+                <div className="flex items-center gap-3 pt-6 border-t border-gray-200">
                   {project.liveDemo && (
                     <Link
                       href={project.liveDemo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 px-4 py-3 border-2 border-accent-primary text-accent-primary font-display font-semibold rounded-lg hover:bg-accent-primary hover:text-white transition-colors text-center text-base"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-accent-primary text-white font-display font-semibold rounded-lg hover:bg-accent-secondary hover:text-white transition-colors text-center text-base"
                     >
-                      Live Demo
+                      <span>Live Demo</span>
+                      <ExternalLink className="w-4 h-4" />
+                    </Link>
+                  )}
+                  {project.github && (
+                    <Link
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${project.title} source code on GitHub`}
+                      title="View on GitHub"
+                      className="inline-flex items-center justify-center p-3 border-2 border-black text-black rounded-lg hover:bg-black hover:text-white transition-colors"
+                    >
+                      <svg
+                        className="w-5 h-5"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          clipRule="evenodd"
+                          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                        />
+                      </svg>
                     </Link>
                   )}
                 </div>
@@ -327,8 +333,8 @@ const Projects = () => {
                 key={project.id}
                 className="flex flex-col group rounded-lg border border-gray-200 hover:border-accent-primary transition-all duration-300 overflow-hidden hover:shadow-md bg-white"
               >
-                {/* Image */}
-                {project.image && (
+                {/* Image or Branded Placeholder */}
+                {project.image ? (
                   <div className="relative aspect-video overflow-hidden bg-gray-100">
                     <Image
                       src={project.image}
@@ -336,6 +342,25 @@ const Projects = () => {
                       fill
                       className="object-cover group-hover:scale-110 transition-transform duration-300"
                     />
+                  </div>
+                ) : (
+                  <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-gray-50 via-white to-orange-50 border-b border-gray-100 flex flex-col items-center justify-center p-6">
+                    <div
+                      className="absolute inset-0 opacity-[0.07]"
+                      style={{
+                        backgroundImage:
+                          "radial-gradient(#000000 1px, transparent 1px)",
+                        backgroundSize: "16px 16px",
+                      }}
+                    />
+                    <div className="relative z-10 flex flex-col items-center gap-3">
+                      <div className="w-12 h-12 rounded-xl bg-white border border-gray-200 shadow-sm flex items-center justify-center text-accent-primary group-hover:scale-105 group-hover:border-accent-primary transition-all duration-300">
+                        <CalendarCheck className="w-6 h-6" />
+                      </div>
+                      <span className="text-[11px] font-mono uppercase tracking-widest text-gray-500 bg-white/90 px-2.5 py-1 rounded-full border border-gray-200">
+                        Hospitality &amp; Itinerary
+                      </span>
+                    </div>
                   </div>
                 )}
 

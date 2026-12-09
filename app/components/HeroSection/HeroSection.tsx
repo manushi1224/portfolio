@@ -19,7 +19,7 @@ function HeroSection() {
               <span className="text-accent-primary">Oza</span>
             </h1>
             <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-lg leading-relaxed">
-              2+ years building scalable web applications with React, Go, Node.js, 
+              3 years building scalable web applications with React, Go, Node.js, 
               and SQL. Specialized in REST APIs, semantic search, and production-ready solutions.
             </p>
           </div>
