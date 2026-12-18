@@ -6,12 +6,14 @@ import pinlist from "@/app/assets/pinlist.png";
 import { CalendarCheck, ExternalLink } from "lucide-react";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
+import { ArchitectureDiagram, DiagramVariant } from "./ArchitectureDiagram";
 
 interface Project {
   id: string;
   title: string;
   description: string;
   image?: StaticImageData;
+  diagram?: DiagramVariant;
   github?: string;
   liveDemo?: string;
   tags: string[];
@@ -72,10 +74,11 @@ const projects: Project[] = [
     ],
   },
 
-  // SELECTED PROFESSIONAL WORK (200OK SOLUTIONS)
+  // SELECTED PROFESSIONAL WORK (200OK SOLUTIONS — ANONYMIZED)
   {
     id: "ai-floorplan-platform",
     category: "professional",
+    diagram: "floorplan",
     title: "AI Floorplan Automation Platform",
     metric: "Frontend Lead · AI + Canvas",
     description:
@@ -89,6 +92,7 @@ const projects: Project[] = [
   {
     id: "personalized-shopping-platform",
     category: "professional",
+    diagram: "shopping",
     title: "Personalized Shopping Platform",
     metric: "~500,000 Products · 30 Retailers",
     description:
@@ -102,6 +106,7 @@ const projects: Project[] = [
   {
     id: "news-aggregation-platform",
     category: "professional",
+    diagram: "news",
     title: "Centralized News Aggregation Platform",
     metric: "Multi-Client · Automated RSS",
     description:
@@ -115,6 +120,7 @@ const projects: Project[] = [
   {
     id: "rag-chatbot",
     category: "professional",
+    diagram: "rag",
     title: "Company RAG Chatbot & AI Workflows",
     metric: "Production RAG · SQL Optimization",
     description:
@@ -161,6 +167,7 @@ const projects: Project[] = [
     description:
       "Full-stack employee directory and administration platform with role-based access control and structured database operations.",
     image: ems,
+    github: "https://github.com/manushi1224/employee-management-system",
     tags: ["Full-Stack", "CRUD", "RBAC"],
     highlights: [
       "Employee directory, profile workflows, and management controls",
@@ -195,7 +202,7 @@ const Projects = () => {
             Featured Projects
           </h2>
           <p className="text-lg text-gray-700 max-w-2xl">
-            Live full-stack web apps you can explore directly — built with Next.js, TypeScript, Supabase, and Go.
+            Live full-stack applications you can open and test — built with Next.js, TypeScript, Supabase, and Go.
           </p>
         </div>
 
@@ -206,28 +213,34 @@ const Projects = () => {
               <article
                 key={project.id}
                 className={`h-full flex flex-col ${
-                  isLeadFeatured ? "lg:col-span-2 lg:grid lg:grid-cols-2" : ""
-                } group rounded-xl overflow-hidden border border-gray-200 hover:border-gray-300 transition-shadow duration-200 hover:shadow-xl bg-white`}
+                  isLeadFeatured ? "lg:col-span-2 lg:grid lg:grid-cols-12" : ""
+                } group rounded-xl overflow-hidden border border-paper-border hover:border-gray-300 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg bg-white`}
               >
-                {/* Project Screenshot */}
                 {project.image && (
                   <div
-                    className={`relative aspect-video overflow-hidden bg-gray-100 ${
-                      isLeadFeatured ? "lg:aspect-auto lg:h-full lg:min-h-[24rem]" : ""
+                    className={`relative aspect-video overflow-hidden ${
+                      isLeadFeatured
+                        ? "lg:col-span-7 lg:aspect-auto lg:h-full lg:min-h-[24rem] bg-[#120b08]"
+                        : "bg-gray-100"
                     }`}
                   >
                     <Image
                       src={project.image}
                       alt={`${project.title} application preview`}
                       fill
-                      sizes={isLeadFeatured ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 100vw, 50vw"}
-                      className="object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                      sizes={isLeadFeatured ? "(max-width: 1024px) 100vw, 58vw" : "(max-width: 1024px) 100vw, 50vw"}
+                      className={`${
+                        isLeadFeatured ? "object-contain" : "object-cover"
+                      } group-hover:scale-[1.03] transition-transform duration-300`}
                     />
                   </div>
                 )}
 
-                {/* Content */}
-                <div className="p-7 flex flex-col flex-grow">
+                <div
+                  className={`p-7 flex flex-col flex-grow ${
+                    isLeadFeatured ? "lg:col-span-5 lg:p-8" : ""
+                  }`}
+                >
                   <h3 className="text-2xl lg:text-3xl font-display font-bold text-black mb-3">
                     {project.title}
                   </h3>
@@ -236,19 +249,17 @@ const Projects = () => {
                     {project.description}
                   </p>
 
-                  {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-2 mb-5">
+                  <div className="flex flex-wrap gap-1.5 mb-5">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-1 bg-gray-100 text-gray-800 text-xs font-medium rounded-md border border-gray-200"
+                        className="px-2.5 py-1 bg-paper text-gray-800 text-xs font-mono rounded border border-paper-border"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  {/* Highlights */}
                   <ul className="mb-6 space-y-2">
                     {project.highlights.map((highlight, idx) => (
                       <li key={idx} className="flex items-start gap-2.5 text-sm text-gray-700 leading-relaxed">
@@ -260,8 +271,7 @@ const Projects = () => {
                     ))}
                   </ul>
 
-                  {/* CTA Buttons */}
-                  <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-gray-200 mt-auto">
+                  <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-paper-border mt-auto">
                     {project.liveDemo && (
                       <Link
                         href={project.liveDemo}
@@ -294,60 +304,66 @@ const Projects = () => {
       </div>
 
       {/* ========================================
-          SELECTED PROFESSIONAL WORK
+          SELECTED PROFESSIONAL WORK — WITH ARCHITECTURE SCHEMATICS
           ======================================== */}
       {professionalProjects.length > 0 && (
-        <div className="mb-20 pt-14 border-t border-gray-200">
+        <div className="mb-20 pt-14 border-t border-paper-border">
           <div className="mb-10">
             <h2 className="text-3xl lg:text-4xl font-display font-bold text-black mb-2">
               Selected Professional Work
             </h2>
             <p className="text-gray-700 text-base max-w-2xl">
-              Production platforms shipped at 200OK Solutions across AI automation, e-commerce ingestion, and multi-client publishing.
+              Production systems shipped at 200OK Solutions — illustrated through their real data flows and architecture.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {professionalProjects.map((project) => (
               <article
                 key={project.id}
-                className="h-full flex flex-col p-7 rounded-xl border border-gray-200 bg-white"
+                className="h-full flex flex-col rounded-xl border border-paper-border overflow-hidden bg-white"
               >
-                {project.metric && (
-                  <p className="text-xs font-mono text-accent-primary font-semibold uppercase tracking-wide mb-2">
-                    {project.metric}
-                  </p>
+                {project.diagram && (
+                  <ArchitectureDiagram variant={project.diagram} compact />
                 )}
 
-                <h3 className="text-xl lg:text-2xl font-display font-bold text-black mb-2">
-                  {project.title}
-                </h3>
+                <div className="p-6 md:p-7 flex flex-col flex-grow">
+                  {project.metric && (
+                    <p className="text-xs font-mono text-accent-primary font-semibold uppercase tracking-wide mb-2">
+                      {project.metric}
+                    </p>
+                  )}
 
-                <p className="text-gray-700 text-sm mb-4 leading-relaxed flex-grow">
-                  {project.description}
-                </p>
+                  <h3 className="text-xl lg:text-2xl font-display font-bold text-black mb-2">
+                    {project.title}
+                  </h3>
 
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 bg-gray-50 text-gray-800 text-xs font-medium rounded-md border border-gray-200"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                  <p className="text-gray-700 text-sm mb-4 leading-relaxed flex-grow">
+                    {project.description}
+                  </p>
 
-                <ul className="space-y-2 pt-4 border-t border-gray-100">
-                  {project.highlights.map((highlight, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-sm text-gray-700 leading-relaxed">
-                      <span className="text-accent-primary font-bold flex-shrink-0 mt-0.5" aria-hidden="true">
-                        →
+                  <div className="flex flex-wrap gap-1.5 mb-5">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 bg-paper text-gray-800 text-xs font-mono rounded border border-paper-border"
+                      >
+                        {tag}
                       </span>
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
+                    ))}
+                  </div>
+
+                  <ul className="space-y-2 pt-4 border-t border-paper-border">
+                    {project.highlights.map((highlight, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-gray-700 leading-relaxed">
+                        <span className="text-accent-primary font-bold flex-shrink-0 mt-0.5" aria-hidden="true">
+                          →
+                        </span>
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </article>
             ))}
           </div>
@@ -358,7 +374,7 @@ const Projects = () => {
           OTHER PROJECTS
           ======================================== */}
       {otherProjects.length > 0 && (
-        <div className="pt-14 border-t border-gray-200">
+        <div className="pt-14 border-t border-paper-border">
           <div className="mb-10">
             <h2 className="text-3xl lg:text-4xl font-display font-bold text-black mb-2">
               Other Projects
@@ -369,7 +385,7 @@ const Projects = () => {
             {otherProjects.map((project) => (
               <article
                 key={project.id}
-                className="h-full flex flex-col rounded-xl border border-gray-200 overflow-hidden bg-white"
+                className="h-full flex flex-col rounded-xl border border-paper-border overflow-hidden bg-white"
               >
                 {project.image ? (
                   <div className="relative aspect-video overflow-hidden bg-gray-100">
@@ -382,8 +398,8 @@ const Projects = () => {
                     />
                   </div>
                 ) : (
-                  <div className="relative aspect-video overflow-hidden bg-gray-50 border-b border-gray-200 flex flex-col items-center justify-center p-6">
-                    <div className="w-11 h-11 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-accent-primary mb-2.5">
+                  <div className="relative aspect-video overflow-hidden bg-paper border-b border-paper-border flex flex-col items-center justify-center p-6">
+                    <div className="w-11 h-11 rounded-xl bg-white border border-paper-border flex items-center justify-center text-accent-primary mb-2.5">
                       <CalendarCheck className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <span className="text-xs font-mono uppercase tracking-wider text-gray-700">
@@ -394,7 +410,7 @@ const Projects = () => {
 
                 <div className="p-5 flex flex-col flex-grow">
                   {project.isProfessional && (
-                    <span className="inline-block w-fit mb-2 px-2 py-0.5 bg-gray-100 text-gray-700 text-xs font-semibold uppercase rounded">
+                    <span className="inline-block w-fit mb-2 px-2 py-0.5 bg-paper text-gray-700 border border-paper-border text-xs font-mono uppercase rounded">
                       Client Project
                     </span>
                   )}
@@ -411,7 +427,7 @@ const Projects = () => {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 bg-gray-50 text-gray-700 text-xs font-medium rounded border border-gray-200"
+                        className="px-2 py-0.5 bg-paper text-gray-700 text-xs font-mono rounded border border-paper-border"
                       >
                         {tag}
                       </span>
@@ -423,13 +439,13 @@ const Projects = () => {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-auto pt-3 border-t border-gray-100 inline-flex items-center gap-1.5 text-accent-primary text-sm font-display font-semibold hover:text-accent-secondary transition-colors"
+                      className="mt-auto pt-3 border-t border-paper-border inline-flex items-center gap-1.5 text-accent-primary text-sm font-display font-semibold hover:text-accent-secondary transition-colors"
                     >
                       <GithubIcon />
                       <span>View on GitHub</span>
                     </Link>
                   ) : (
-                    <p className="mt-auto pt-3 border-t border-gray-100 text-xs font-mono text-gray-600">
+                    <p className="mt-auto pt-3 border-t border-paper-border text-xs font-mono text-gray-600">
                       {project.isProfessional ? "Client Project · Private Codebase" : "Private Repository"}
                     </p>
                   )}

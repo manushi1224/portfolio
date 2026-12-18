@@ -11,31 +11,25 @@ export default function Home() {
     <>
       <NavBar />
       <main className="min-h-screen bg-white">
-        {/* Hero Section */}
         <HeroSection />
 
-        {/* About Section */}
-        <div id="about" className="scroll-mt-20 section-padding bg-white">
+        <div id="about" className="scroll-mt-20 section-padding bg-white border-b border-paper-border">
           <AboutSection />
         </div>
 
-        {/* Projects/Work Section */}
-        <div id="work" className="scroll-mt-20 section-padding bg-gray-50">
+        <div id="work" className="scroll-mt-20 section-padding bg-paper border-b border-paper-border">
           <Projects />
         </div>
 
-        {/* Tech Stack Section */}
-        <div id="skills" className="scroll-mt-20 section-padding bg-white">
+        <div id="skills" className="scroll-mt-20 section-padding bg-white border-b border-paper-border">
           <TechStack />
         </div>
 
-        {/* Experience Section */}
-        <div id="experience" className="scroll-mt-20 section-padding bg-gray-50">
+        <div id="experience" className="scroll-mt-20 section-padding bg-paper">
           <Experience />
         </div>
 
-        {/* Contact Section */}
-        <div id="contact" className="scroll-mt-20 section-padding bg-white">
+        <div id="contact" className="scroll-mt-20 section-padding bg-black text-white">
           <ContactSection />
         </div>
       </main>

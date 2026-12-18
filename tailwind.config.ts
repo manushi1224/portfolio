@@ -14,51 +14,38 @@ const config: Config = {
         mono: ["var(--font-space-mono)", "monospace"],
       },
       colors: {
-        // Bright & minimal palette with bold accents
         white: "#ffffff",
-        black: "#000000",
-        gray: {
-          50: "#fafafa",
-          100: "#f3f3f3",
-          200: "#e8e8e8",
-          300: "#d4d4d4",
-          400: "#a3a3a3",
-          500: "#737373",
-          600: "#525252",
-          700: "#404040",
-          800: "#262626",
-          900: "#171717",
+        black: "#0e1116",
+        ink: {
+          DEFAULT: "#0e1116",
+          soft: "#1c2128",
+          muted: "#4b5563",
         },
-        // Bold accent colors
+        paper: {
+          DEFAULT: "#f7f6f3",
+          alt: "#efede8",
+          border: "#e2dfd8",
+        },
+        gray: {
+          50: "#f7f6f3",
+          100: "#efede8",
+          200: "#e2dfd8",
+          300: "#cfcabe",
+          400: "#9c9689",
+          500: "#6e695f",
+          600: "#524e46",
+          700: "#383530",
+          800: "#22201d",
+          900: "#0e1116",
+        },
         accent: {
           primary: "#c84312", // WCAG AA burnt vermilion (~4.9:1 on white)
-          secondary: "#004e89", // Deep ocean blue for secondary
-          highlight: "#f7931e", // Bold gold for highlights
-          success: "#06a77d", // Teal for success states
-          error: "#d62828", // Bold red for errors
+          primaryDark: "#a6360d",
+          secondary: "#0f3d5e", // Deep blueprint slate
+          highlight: "#d97706",
+          success: "#057a55",
+          error: "#c81e1e",
         },
-      },
-      fontSize: {
-        xs: ["0.75rem", { lineHeight: "1rem" }],
-        sm: ["0.875rem", { lineHeight: "1.25rem" }],
-        base: ["1rem", { lineHeight: "1.5rem" }],
-        lg: ["1.125rem", { lineHeight: "1.75rem" }],
-        xl: ["1.25rem", { lineHeight: "1.75rem" }],
-        "2xl": ["1.5rem", { lineHeight: "2rem" }],
-        "3xl": ["1.875rem", { lineHeight: "2.25rem" }],
-        "4xl": ["2.25rem", { lineHeight: "2.5rem" }],
-        "5xl": ["3rem", { lineHeight: "1.2" }],
-        "6xl": ["3.75rem", { lineHeight: "1.2" }],
-        "7xl": ["4.5rem", { lineHeight: "1.1" }],
-      },
-      spacing: {
-        xs: "0.5rem",
-        sm: "1rem",
-        md: "1.5rem",
-        lg: "2rem",
-        xl: "3rem",
-        "2xl": "4rem",
-        "3xl": "6rem",
       },
       borderRadius: {
         none: "0",
@@ -66,6 +53,7 @@ const config: Config = {
         md: "0.5rem",
         lg: "0.75rem",
         xl: "1rem",
+        "2xl": "1.25rem",
       },
     },
   },

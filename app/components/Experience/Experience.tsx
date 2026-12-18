@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
 import { GraduationCap, MapPin } from "lucide-react";
 
 const EXPERIENCES = [
@@ -36,6 +38,86 @@ const EXPERIENCES = [
 ] as const;
 
 const Experience = () => {
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const dotRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [lineMetrics, setLineMetrics] = useState({ top: 42, height: 0 });
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const measureTrack = () => {
+      const container = listRef.current;
+      const firstDot = dotRefs.current[0];
+      const lastDot = dotRefs.current[EXPERIENCES.length - 1];
+      if (!container || !firstDot || !lastDot) return;
+
+      const containerRect = container.getBoundingClientRect();
+      const firstRect = firstDot.getBoundingClientRect();
+      const lastRect = lastDot.getBoundingClientRect();
+
+      const startY = firstRect.top - containerRect.top + firstRect.height / 2;
+      const endY = lastRect.top - containerRect.top + lastRect.height / 2;
+
+      setLineMetrics({
+        top: startY,
+        height: Math.max(0, endY - startY),
+      });
+    };
+
+    const updateProgress = () => {
+      if (prefersReduced) {
+        setProgress(1);
+        return;
+      }
+
+      const firstDot = dotRefs.current[0];
+      const lastDot = dotRefs.current[EXPERIENCES.length - 1];
+      if (!firstDot || !lastDot) return;
+
+      const triggerY = window.innerHeight * 0.65;
+      const firstY = firstDot.getBoundingClientRect().top + firstDot.offsetHeight / 2;
+      const lastY = lastDot.getBoundingClientRect().top + lastDot.offsetHeight / 2;
+      const span = lastY - firstY;
+
+      if (span <= 0) {
+        setProgress(1);
+        return;
+      }
+
+      const ratio = Math.min(1, Math.max(0, (triggerY - firstY) / span));
+      setProgress(ratio);
+    };
+
+    measureTrack();
+    updateProgress();
+
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateProgress();
+      });
+    };
+
+    const onResize = () => {
+      measureTrack();
+      updateProgress();
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
     <section className="container-md">
       <div className="mb-12">
@@ -43,37 +125,50 @@ const Experience = () => {
           Experience
         </h2>
         <p className="text-gray-700 text-lg max-w-2xl">
-          3 years shipping production full-stack software, backend pipelines, and AI-enabled products.
+          3 years shipping production full-stack software, backend ingestion pipelines, and AI-enabled products.
         </p>
       </div>
 
-      <div className="space-y-10">
+      <div ref={listRef} className="relative space-y-8">
+        {/* Scroll-linked timeline track between first and last dot */}
+        {lineMetrics.height > 0 && (
+          <div
+            className="hidden md:block absolute left-0 w-0.5 bg-gray-200 overflow-hidden rounded-full"
+            style={{ top: `${lineMetrics.top}px`, height: `${lineMetrics.height}px` }}
+            aria-hidden="true"
+          >
+            <div
+              className="w-full h-full bg-accent-primary origin-top will-change-transform"
+              style={{ transform: `scaleY(${progress})` }}
+            />
+          </div>
+        )}
+
         {EXPERIENCES.map((experience, index) => {
-          const isLast = index === EXPERIENCES.length - 1;
+          const threshold =
+            EXPERIENCES.length > 1 ? index / (EXPERIENCES.length - 1) : 0;
+          const isReached = index === 0 ? progress > 0.02 : progress >= threshold - 0.02;
+
           return (
             <div key={experience.id} className="relative">
-              {/* Timeline line (suppressed after final entry) */}
-              {!isLast && (
-                <div
-                  className="hidden md:block absolute left-0 top-8 bottom-[-2.5rem] w-px bg-gray-300"
-                  aria-hidden="true"
-                />
-              )}
-
               {/* Timeline dot */}
               <div
-                className="hidden md:block absolute left-[-9px] top-8 w-5 h-5 bg-accent-primary rounded-full border-4 border-gray-50"
+                ref={(el) => {
+                  dotRefs.current[index] = el;
+                }}
+                className={`hidden md:block absolute left-[-9px] top-8 w-5 h-5 rounded-full border-4 border-paper transition-colors duration-300 z-10 ${
+                  isReached ? "bg-accent-primary" : "bg-gray-300"
+                }`}
                 aria-hidden="true"
               />
 
-              {/* Card */}
-              <article className="md:ml-10 p-6 md:p-8 border border-gray-200 rounded-xl bg-white">
+              <article className="md:ml-10 p-6 md:p-8 border border-paper-border rounded-xl bg-white">
                 <div className="mb-4">
-                  <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 mb-1">
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-1.5">
                     <h3 className="text-2xl font-display font-bold text-black">
                       {experience.role}
                     </h3>
-                    <span className="text-sm font-mono text-gray-600">
+                    <span className="inline-flex w-fit px-3 py-1 rounded-full bg-paper border border-paper-border text-xs font-mono font-semibold text-gray-700">
                       {experience.period}
                     </span>
                   </div>
@@ -103,11 +198,11 @@ const Experience = () => {
                   </ul>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5">
                   {experience.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-2.5 py-1 bg-gray-100 text-gray-800 text-xs rounded-md font-medium"
+                      className="px-2.5 py-1 bg-paper text-gray-800 border border-paper-border text-xs font-mono rounded"
                     >
                       {skill}
                     </span>
@@ -120,11 +215,11 @@ const Experience = () => {
       </div>
 
       {/* Education */}
-      <div className="mt-14 pt-12 border-t border-gray-200">
+      <div className="mt-14 pt-12 border-t border-paper-border">
         <h3 className="text-2xl lg:text-3xl font-display font-bold text-black mb-6">
           Education
         </h3>
-        <div className="p-6 md:p-7 rounded-xl border border-gray-200 bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+        <div className="p-6 md:p-7 rounded-xl border border-paper-border bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-xl bg-accent-primary/10 text-accent-primary flex items-center justify-center flex-shrink-0">
               <GraduationCap className="w-6 h-6" aria-hidden="true" />
@@ -143,7 +238,7 @@ const Experience = () => {
             </div>
           </div>
 
-          <span className="inline-flex items-center self-start sm:self-center px-3.5 py-1.5 rounded-full bg-gray-100 border border-gray-200 text-xs font-mono font-semibold text-gray-700 whitespace-nowrap">
+          <span className="inline-flex items-center self-start sm:self-center px-3.5 py-1.5 rounded-full bg-paper border border-paper-border text-xs font-mono font-semibold text-gray-700 whitespace-nowrap">
             2021 – 2025
           </span>
         </div>

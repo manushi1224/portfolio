@@ -1,6 +1,7 @@
 const STACK_GROUPS = [
   {
     title: "Languages & Frontend",
+    role: "Interactive UI, canvas workflows, and type-safe web apps",
     items: [
       "TypeScript",
       "JavaScript",
@@ -16,6 +17,7 @@ const STACK_GROUPS = [
   },
   {
     title: "Backend & APIs",
+    role: "High-throughput services, feed ingestion, and clean API contracts",
     items: [
       "Go",
       "Gin",
@@ -30,6 +32,7 @@ const STACK_GROUPS = [
   },
   {
     title: "Databases & DevOps",
+    role: "Relational modeling, migrations, query tuning, and deployment",
     items: [
       "MySQL",
       "PostgreSQL",
@@ -45,6 +48,7 @@ const STACK_GROUPS = [
   },
   {
     title: "AI, Search & Platform",
+    role: "Contextual retrieval, semantic discovery, and installable PWAs",
     items: [
       "RAG",
       "Semantic Search",
@@ -64,24 +68,28 @@ const TechStack = () => {
           Tech Stack
         </h2>
         <p className="text-gray-700 text-lg max-w-2xl">
-          Tools and technologies I use in production across frontend interfaces, backend services, and AI-powered search.
+          Production tools organized by architecture layer — from browser state and canvas rendering to Go ingestion services and AI retrieval.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {STACK_GROUPS.map((group) => (
           <div
             key={group.title}
-            className="p-6 rounded-xl border border-gray-200 hover:border-gray-300 transition-colors duration-200 bg-white space-y-4"
+            className="p-6 md:p-7 rounded-xl border border-paper-border hover:border-gray-300 transition-colors duration-200 bg-paper/50 flex flex-col justify-between gap-5"
           >
-            <h3 className="text-xl font-display font-bold text-black">
-              {group.title}
-            </h3>
+            <div>
+              <h3 className="text-xl font-display font-bold text-black mb-1">
+                {group.title}
+              </h3>
+              <p className="text-sm text-gray-600">{group.role}</p>
+            </div>
+
             <div className="flex flex-wrap gap-2">
               {group.items.map((tech) => (
                 <span
                   key={tech}
-                  className="px-3 py-1.5 rounded-md font-medium text-gray-800 bg-gray-50 text-sm border border-gray-200 hover:border-accent-primary hover:text-accent-primary hover:bg-accent-primary/[0.04] transition-colors duration-150 cursor-default"
+                  className="px-3 py-1.5 rounded-md font-medium text-gray-800 bg-white text-sm border border-paper-border hover:border-accent-primary hover:text-accent-primary hover:bg-accent-primary/[0.04] transition-colors duration-150 cursor-default"
                 >
                   {tech}
                 </span>
@@ -89,14 +97,6 @@ const TechStack = () => {
             </div>
           </div>
         ))}
-      </div>
-
-      <div className="mt-10 pt-8 border-t border-gray-200">
-        <p className="text-gray-700 text-sm leading-relaxed max-w-3xl">
-          <span className="font-semibold text-black">Core focus:</span>{" "}
-          Production TypeScript/React frontends, Go and FastAPI backend services,
-          SQL query optimization, and practical AI systems including RAG and semantic search.
-        </p>
       </div>
     </section>
   );
