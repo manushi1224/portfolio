@@ -2,124 +2,182 @@ import blogBreeze from "@/app/assets/blogbreeze.png";
 import chatify from "@/app/assets/chatify.png";
 import ems from "@/app/assets/ems.png";
 import greenThumb from "@/app/assets/green-thumb.png";
+import pinlist from "@/app/assets/pinlist.png";
 import { CalendarCheck, ExternalLink } from "lucide-react";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
-import FadeUp from "../ui/FadeUp";
 
 interface Project {
   id: string;
   title: string;
   description: string;
-  image?: any;
+  image?: StaticImageData;
   github?: string;
   liveDemo?: string;
   tags: string[];
   highlights: string[];
   category: "featured" | "professional" | "other";
+  metric?: string;
   isProfessional?: boolean;
 }
 
 const projects: Project[] = [
-  // FEATURED PROJECTS — EXACTLY 2
+  // FEATURED PERSONAL PROJECTS
+  {
+    id: "pinlist",
+    category: "featured",
+    title: "Pinlist",
+    description:
+      "A personal wishlist PWA for saving products from any store, sorting wishes by priority with drag-and-drop, and sharing curated lists via clean public links.",
+    image: pinlist,
+    liveDemo: "https://pin-list.vercel.app/",
+    github: "https://github.com/manushi1224/pin-list",
+    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "PWA", "Tailwind CSS"],
+    highlights: [
+      "Automatic product link previews, custom categories, and drag-and-drop priority sorting with @dnd-kit",
+      "Public wishlist sharing with category filters, optional price hiding, visitor comments, and dynamic Open Graph previews",
+      "Installable offline-ready PWA secured with Supabase Auth, Row Level Security, and Storage",
+    ],
+  },
   {
     id: "blog-breeze",
     category: "featured",
     title: "Blog Breeze",
-    description: "A modern full-stack blogging platform with dynamic content management, secure authentication, and a responsive reading experience.",
+    description:
+      "A full-stack blogging platform built with Next.js, GraphQL, and a headless CMS featuring secure authentication and dynamic article routing.",
     image: blogBreeze,
     liveDemo: "https://blogbreeze-graphql.vercel.app/",
     github: "https://github.com/manushi1224/graphql-blogapp",
     tags: ["Next.js", "GraphQL", "Headless CMS", "JWT"],
     highlights: [
-      "Secure JWT-based authentication and session management",
-      "Dynamic routes for individual blog posts",
-      "Seamless sign-in/sign-out functionality",
+      "JWT-based authentication and session management across protected routes",
+      "Dynamic routing for individual blog posts backed by GraphQL queries",
+      "Optimized API request handling through Next.js API routes",
     ],
   },
   {
     id: "greenthumb",
     category: "featured",
     title: "GreenThumb",
-    description: "A scalable e-commerce solution with semantic search-driven product discovery, intelligent recommendation systems, and automated data ingestion.",
+    description:
+      "A full-stack plant storefront and discovery web app exploring Go REST APIs, structured MySQL catalogs, and semantic search recommendations.",
     image: greenThumb,
     liveDemo: "https://green-thumb-seven.vercel.app/",
     github: "https://github.com/manushi1224/green-thumb",
     tags: ["Go", "React", "REST APIs", "MySQL", "Semantic Search"],
     highlights: [
-      "Built scalable Go services for product data ingestion and processing",
-      "Designed and implemented semantic search for intelligent product discovery",
-      "Engineered data flow and backend architecture for high-performance operations",
+      "Go REST services for catalog ingestion, filtering, and search endpoints",
+      "Semantic search workflow for natural-language plant discovery",
+      "Responsive React storefront connected to structured MySQL schemas",
     ],
   },
 
-  // SELECTED PROFESSIONAL WORK — EXACTLY 2
+  // SELECTED PROFESSIONAL WORK (200OK SOLUTIONS)
   {
-    id: "ecommerce-platform",
+    id: "ai-floorplan-platform",
     category: "professional",
-    title: "Personalized E-commerce Platform",
-    description: "A scalable personalized shopping platform focused on product discovery, retailer data ingestion, and semantic search.",
-    image: greenThumb,
-    tags: ["Go", "React", "REST APIs", "MySQL", "Semantic Search", "AI"],
+    title: "AI Floorplan Automation Platform",
+    metric: "Frontend Lead · AI + Canvas",
+    description:
+      "AI-powered platform for detecting and reviewing apartment unit boundaries from DWG/DXF architectural drawings with interactive human-in-the-loop editing.",
+    tags: ["React", "TypeScript", "Konva.js", "Zustand", "TanStack Query", "FastAPI", "Supabase"],
     highlights: [
-      "Built scalable Go services for retailer onboarding and product-feed ingestion",
-      "Integrated Go services with React and backend modules through REST APIs",
-      "Contributed to semantic-search-driven product discovery experience",
+      "Led frontend architecture and built interactive canvas-based boundary editing with Konva.js, Zustand, and TanStack Query",
+      "Integrated FastAPI services via defined API contracts and persisted user-verified AI corrections in PostgreSQL/Supabase",
     ],
   },
   {
-    id: "news-aggregation",
+    id: "personalized-shopping-platform",
     category: "professional",
-    title: "News Aggregation & Management Platform",
-    description: "A multi-client news aggregation platform that automatically collects content from external RSS sources and provides an administrative interface for managing and organizing aggregated content.",
-    image: blogBreeze,
-    tags: ["Go", "Gin", "React", "TypeScript", "MySQL", "GORM", "JWT"],
+    title: "Personalized Shopping Platform",
+    metric: "~500,000 Products · 30 Retailers",
+    description:
+      "Personalized e-commerce platform combining automated retailer onboarding, high-volume product feed ingestion, and semantic-search product discovery.",
+    tags: ["Go", "React", "Laravel", "REST APIs", "MySQL", "Semantic Search"],
     highlights: [
-      "Built automated RSS ingestion services for configurable external sources",
-      "Developed secure REST APIs using Go and Gin with JWT authentication",
-      "Implemented React + TypeScript admin portal with CRUD, search, filtering, and pagination",
+      "Built Go backend services ingesting ~500,000 product records across 30 retailers into structured MySQL tables",
+      "Led a sub-team building semantic-search product discovery and integrated REST APIs across Go, React, and Laravel",
+    ],
+  },
+  {
+    id: "news-aggregation-platform",
+    category: "professional",
+    title: "Centralized News Aggregation Platform",
+    metric: "Multi-Client · Automated RSS",
+    description:
+      "Full-stack news aggregation platform with configurable external RSS feed ingestion, role-based access control, and a modern admin portal.",
+    tags: ["Go", "Gin", "GORM", "React 19", "TypeScript", "Redux Toolkit", "MySQL", "Goose"],
+    highlights: [
+      "Built Go/Gin/GORM REST APIs with JWT + HTTP-only cookie auth, bcrypt hashing, RBAC, and Goose migrations",
+      "Built a React 19 + TypeScript admin portal with Redux Toolkit and paginated CRUD, search, filtering, and sorting",
+    ],
+  },
+  {
+    id: "rag-chatbot",
+    category: "professional",
+    title: "Company RAG Chatbot & AI Workflows",
+    metric: "Production RAG · SQL Optimization",
+    description:
+      "Retrieval-Augmented Generation chatbot deployed for the company website alongside internal AI agent workflow experiments and backend query tuning.",
+    tags: ["RAG", "AI APIs", "Semantic Search", "Vector Embeddings", "SQL"],
+    highlights: [
+      "Built and deployed a RAG chatbot integrating AI APIs and contextual retrieval to answer visitor queries accurately",
+      "Debugged and optimized complex SQL queries and backend service logic to remove production bottlenecks",
     ],
   },
 
-  // OTHER PROJECTS — EXACTLY 3
+  // OTHER PROJECTS
+  {
+    id: "booking-system",
+    category: "other",
+    title: "Guest Booking & Activity Management System",
+    description:
+      "Customer-facing activity booking and guest itinerary platform paired with an admin portal for facilities, scheduling, and revenue reporting.",
+    tags: ["Full-Stack", "RBAC", "Real-Time Notifications"],
+    highlights: [
+      "Developed customer workflows for browsing activities, reserving slots, and managing itineraries",
+      "Implemented role-based access control, scheduling workflows, and real-time guest/staff notifications",
+    ],
+    isProfessional: true,
+  },
   {
     id: "chatify",
     category: "other",
     title: "Chatify — Real-Time Chat Application",
-    description: "A real-time communication application with instant messaging, friend requests, notifications, and peer-to-peer video calling.",
+    description:
+      "Real-time communication app with instant messaging, friend requests, live notifications, and peer-to-peer video calling.",
     image: chatify,
     github: "https://github.com/manushi1224/chatify",
     tags: ["MERN", "Socket.io", "Peer.js", "MongoDB"],
     highlights: [
-      "Real-time messaging with Socket.io",
-      "Peer-to-peer video calling using Peer.js",
+      "Instant messaging and live notifications with Socket.io",
+      "Peer-to-peer video calling built with Peer.js",
     ],
   },
   {
     id: "ems",
     category: "other",
     title: "Employee Management System",
-    description: "A comprehensive employee management platform with role-based access control and administrative features.",
+    description:
+      "Full-stack employee directory and administration platform with role-based access control and structured database operations.",
     image: ems,
-    tags: ["Full-Stack", "CRUD Operations", "Database Design"],
+    tags: ["Full-Stack", "CRUD", "RBAC"],
     highlights: [
-      "Implemented employee directory and management features",
-      "Built role-based access control and authorization",
+      "Employee directory, profile workflows, and management controls",
+      "Role-based access control and authenticated backend APIs",
     ],
-  },
-  {
-    id: "booking-system",
-    category: "other",
-    title: "Guest Booking & Activity Management System",
-    description: "A customer-facing booking and itinerary management platform designed for hospitality operations.",
-    tags: ["Full-Stack", "Real-Time", "Database Design"],
-    highlights: [
-      "Built customer booking and activity scheduling interface",
-      "Implemented admin management portal with role-based access control",
-    ],
-    isProfessional: true,
   },
 ];
+
+const GithubIcon = () => (
+  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+    />
+  </svg>
+);
 
 const Projects = () => {
   const featuredProjects = projects.filter((p) => p.category === "featured");
@@ -129,292 +187,254 @@ const Projects = () => {
   return (
     <section className="container-md">
       {/* ========================================
-          FEATURED PROJECTS — LARGE CARDS
+          FEATURED PROJECTS
           ======================================== */}
-      <div className="mb-24">
-        <div className="mb-14">
-          <h2 className="text-5xl lg:text-6xl font-display font-bold text-black mb-3">
+      <div className="mb-20">
+        <div className="mb-12">
+          <h2 className="text-4xl lg:text-5xl font-display font-bold text-black mb-3">
             Featured Projects
           </h2>
-          <p className="text-lg text-gray-600">
-            My most accomplished work, demonstrating full-stack expertise
+          <p className="text-lg text-gray-700 max-w-2xl">
+            Live full-stack web apps you can explore directly — built with Next.js, TypeScript, Supabase, and Go.
           </p>
-          <div className="w-20 h-1.5 bg-accent-primary rounded-full mt-5"></div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          {featuredProjects.map((project, index) => (
-            <FadeUp key={project.id} delayMs={index * 60} className="h-full">
-              <div
-                className="h-full flex flex-col group rounded-2xl overflow-hidden border border-gray-200 hover:border-accent-primary transition-all duration-300 hover:shadow-2xl bg-white"
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {featuredProjects.map((project, index) => {
+            const isLeadFeatured = featuredProjects.length % 2 === 1 && index === 0;
+            return (
+              <article
+                key={project.id}
+                className={`h-full flex flex-col ${
+                  isLeadFeatured ? "lg:col-span-2 lg:grid lg:grid-cols-2" : ""
+                } group rounded-xl overflow-hidden border border-gray-200 hover:border-gray-300 transition-shadow duration-200 hover:shadow-xl bg-white`}
               >
-              {/* Large Project Image */}
-              <div className="relative aspect-video overflow-hidden bg-gray-100 h-96">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                {(project.liveDemo || project.github) && (
-                  <Link
-                    href={(project.liveDemo || project.github)!}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open ${project.title} ${project.liveDemo ? "live demo" : "on GitHub"}`}
-                    className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 group-hover:bg-opacity-65 transition-all duration-300"
+                {/* Project Screenshot */}
+                {project.image && (
+                  <div
+                    className={`relative aspect-video overflow-hidden bg-gray-100 ${
+                      isLeadFeatured ? "lg:aspect-auto lg:h-full lg:min-h-[24rem]" : ""
+                    }`}
                   >
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-display font-semibold text-sm shadow-lg">
-                      <ExternalLink className="w-4 h-4" />
-                      <span>{project.liveDemo ? "Open Live Demo" : "View on GitHub"}</span>
-                    </div>
-                  </Link>
-                )}
-              </div>
-
-              {/* Content */}
-              <div className="p-8 flex flex-col flex-grow">
-                <h3 className="text-3xl font-display font-bold text-black mb-3 group-hover:text-accent-primary transition-colors">
-                  {project.title}
-                </h3>
-
-                <p className="text-gray-700 mb-5 leading-relaxed text-base flex-grow">
-                  {project.description}
-                </p>
-
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-3 py-1.5 bg-gray-100 text-gray-700 text-sm font-medium rounded-full border border-gray-200"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Highlights with Checkmarks */}
-                <div className="mb-7 space-y-2.5">
-                  {project.highlights.map((highlight, idx) => (
-                    <div key={idx} className="flex items-start gap-3 text-base text-gray-700">
-                      <span className="text-accent-primary font-bold flex-shrink-0 mt-0.5">
-                        ✓
-                      </span>
-                      <span>{highlight}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* CTA Buttons */}
-                <div className="flex items-center gap-3 pt-6 border-t border-gray-200">
-                  {project.liveDemo && (
-                    <Link
-                      href={project.liveDemo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-accent-primary text-white font-display font-semibold rounded-lg hover:bg-accent-secondary hover:text-white transition-colors text-center text-base"
-                    >
-                      <span>Live Demo</span>
-                      <ExternalLink className="w-4 h-4" />
-                    </Link>
-                  )}
-                  {project.github && (
-                    <Link
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${project.title} source code on GitHub`}
-                      title="View on GitHub"
-                      className="inline-flex items-center justify-center p-3 border-2 border-black text-black rounded-lg hover:bg-black hover:text-white transition-colors"
-                    >
-                      <svg
-                        className="w-5 h-5"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          clipRule="evenodd"
-                          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                        />
-                      </svg>
-                    </Link>
-                  )}
-                </div>
-              </div>
-              </div>
-            </FadeUp>
-          ))}
-        </div>
-      </div>
-
-      {/* ========================================
-          SELECTED PROFESSIONAL WORK — MEDIUM CARDS
-          ======================================== */}
-      {professionalProjects.length > 0 && (
-        <div className="mb-24 pt-12 border-t border-gray-300">
-          <div className="mb-12">
-            <h2 className="text-4xl lg:text-5xl font-display font-bold text-black mb-2">
-              Selected Professional Work
-            </h2>
-            <p className="text-gray-600 text-base">
-              Production-grade systems built for real-world applications
-            </p>
-            <div className="w-16 h-1 bg-accent-highlight rounded-full mt-4"></div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {professionalProjects.map((project, index) => (
-              <FadeUp key={project.id} delayMs={index * 60} className="h-full">
-                <div
-                  className="h-full flex flex-col group p-7 rounded-xl border border-gray-200 hover:border-accent-primary transition-all duration-300 hover:shadow-lg bg-white"
-                >
-                {/* Professional Label */}
-                <div className="mb-3">
-                  <span className="inline-block px-2 py-1 bg-gray-100 text-gray-600 text-xs font-semibold uppercase tracking-wide rounded">
-                    Professional Project
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3 className="text-2xl font-display font-bold text-black mb-2 group-hover:text-accent-primary transition-colors">
-                  {project.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-gray-700 text-sm mb-4 leading-relaxed flex-grow">
-                  {project.description}
-                </p>
-
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-2 mb-5">
-                  {project.tags.slice(0, 5).map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 bg-gray-50 text-gray-700 text-xs font-medium rounded border border-gray-200"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Highlights with Arrow Icons */}
-                <div className="space-y-2">
-                  {project.highlights.slice(0, 2).map((highlight, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 text-sm text-gray-700">
-                      <span className="text-accent-primary font-bold flex-shrink-0 mt-0.5">
-                        →
-                      </span>
-                      <span>{highlight}</span>
-                    </div>
-                  ))}
-                </div>
-                </div>
-              </FadeUp>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* ========================================
-          OTHER PROJECTS — COMPACT CARDS
-          ======================================== */}
-      {otherProjects.length > 0 && (
-        <div className="pt-12 border-t border-gray-300">
-          <div className="mb-12">
-            <h2 className="text-4xl lg:text-5xl font-display font-bold text-black mb-2">
-              Other Projects
-            </h2>
-            <div className="w-16 h-1 bg-accent-secondary rounded-full mt-4"></div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {otherProjects.map((project, index) => (
-              <FadeUp key={project.id} delayMs={index * 60} className="h-full">
-                <div
-                  className="h-full flex flex-col group rounded-lg border border-gray-200 hover:border-accent-primary transition-all duration-300 overflow-hidden hover:shadow-md bg-white"
-                >
-                {/* Image or Branded Placeholder */}
-                {project.image ? (
-                  <div className="relative aspect-video overflow-hidden bg-gray-100">
                     <Image
                       src={project.image}
-                      alt={project.title}
+                      alt={`${project.title} application preview`}
                       fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-300"
+                      sizes={isLeadFeatured ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 100vw, 50vw"}
+                      className="object-cover group-hover:scale-[1.03] transition-transform duration-300"
                     />
-                  </div>
-                ) : (
-                  <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-gray-50 via-white to-orange-50 border-b border-gray-100 flex flex-col items-center justify-center p-6">
-                    <div
-                      className="absolute inset-0 opacity-[0.07]"
-                      style={{
-                        backgroundImage:
-                          "radial-gradient(#000000 1px, transparent 1px)",
-                        backgroundSize: "16px 16px",
-                      }}
-                    />
-                    <div className="relative z-10 flex flex-col items-center gap-3">
-                      <div className="w-12 h-12 rounded-xl bg-white border border-gray-200 shadow-sm flex items-center justify-center text-accent-primary group-hover:scale-105 group-hover:border-accent-primary transition-all duration-300">
-                        <CalendarCheck className="w-6 h-6" />
-                      </div>
-                      <span className="text-[11px] font-mono uppercase tracking-widest text-gray-500 bg-white/90 px-2.5 py-1 rounded-full border border-gray-200">
-                        Hospitality &amp; Itinerary
-                      </span>
-                    </div>
                   </div>
                 )}
 
                 {/* Content */}
-                <div className="p-5 flex flex-col flex-grow">
-                  {/* Professional Label */}
-                  {project.isProfessional && (
-                    <div className="mb-2">
-                      <span className="inline-block px-1.5 py-0.5 bg-gray-100 text-gray-600 text-xs font-semibold uppercase rounded">
-                        Professional
-                      </span>
-                    </div>
-                  )}
-
-                  <h4 className="text-lg font-display font-bold text-black mb-1.5 group-hover:text-accent-primary transition-colors">
+                <div className="p-7 flex flex-col flex-grow">
+                  <h3 className="text-2xl lg:text-3xl font-display font-bold text-black mb-3">
                     {project.title}
-                  </h4>
+                  </h3>
 
-                  <p className="text-gray-600 text-sm mb-3 flex-grow leading-relaxed">
+                  <p className="text-gray-700 mb-5 leading-relaxed text-base flex-grow">
                     {project.description}
                   </p>
 
                   {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-1 mb-3">
-                    {project.tags.slice(0, 3).map((tag) => (
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 bg-gray-50 text-gray-600 text-xs font-medium rounded"
+                        className="px-2.5 py-1 bg-gray-100 text-gray-800 text-xs font-medium rounded-md border border-gray-200"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  {/* GitHub Link */}
-                  {project.github && (
+                  {/* Highlights */}
+                  <ul className="mb-6 space-y-2">
+                    {project.highlights.map((highlight, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-gray-700 leading-relaxed">
+                        <span className="text-accent-primary font-bold flex-shrink-0 mt-0.5" aria-hidden="true">
+                          ✓
+                        </span>
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* CTA Buttons */}
+                  <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-gray-200 mt-auto">
+                    {project.liveDemo && (
+                      <Link
+                        href={project.liveDemo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-accent-primary text-white font-display font-semibold rounded-lg hover:bg-accent-secondary hover:text-white transition-colors text-sm"
+                      >
+                        <span>Live Demo</span>
+                        <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                      </Link>
+                    )}
+                    {project.github && (
+                      <Link
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${project.title} source code on GitHub`}
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-black text-black font-display font-semibold rounded-lg hover:bg-black hover:text-white transition-colors text-sm"
+                      >
+                        <GithubIcon />
+                        <span>GitHub</span>
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ========================================
+          SELECTED PROFESSIONAL WORK
+          ======================================== */}
+      {professionalProjects.length > 0 && (
+        <div className="mb-20 pt-14 border-t border-gray-200">
+          <div className="mb-10">
+            <h2 className="text-3xl lg:text-4xl font-display font-bold text-black mb-2">
+              Selected Professional Work
+            </h2>
+            <p className="text-gray-700 text-base max-w-2xl">
+              Production platforms shipped at 200OK Solutions across AI automation, e-commerce ingestion, and multi-client publishing.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {professionalProjects.map((project) => (
+              <article
+                key={project.id}
+                className="h-full flex flex-col p-7 rounded-xl border border-gray-200 bg-white"
+              >
+                {project.metric && (
+                  <p className="text-xs font-mono text-accent-primary font-semibold uppercase tracking-wide mb-2">
+                    {project.metric}
+                  </p>
+                )}
+
+                <h3 className="text-xl lg:text-2xl font-display font-bold text-black mb-2">
+                  {project.title}
+                </h3>
+
+                <p className="text-gray-700 text-sm mb-4 leading-relaxed flex-grow">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 bg-gray-50 text-gray-800 text-xs font-medium rounded-md border border-gray-200"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <ul className="space-y-2 pt-4 border-t border-gray-100">
+                  {project.highlights.map((highlight, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5 text-sm text-gray-700 leading-relaxed">
+                      <span className="text-accent-primary font-bold flex-shrink-0 mt-0.5" aria-hidden="true">
+                        →
+                      </span>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* ========================================
+          OTHER PROJECTS
+          ======================================== */}
+      {otherProjects.length > 0 && (
+        <div className="pt-14 border-t border-gray-200">
+          <div className="mb-10">
+            <h2 className="text-3xl lg:text-4xl font-display font-bold text-black mb-2">
+              Other Projects
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {otherProjects.map((project) => (
+              <article
+                key={project.id}
+                className="h-full flex flex-col rounded-xl border border-gray-200 overflow-hidden bg-white"
+              >
+                {project.image ? (
+                  <div className="relative aspect-video overflow-hidden bg-gray-100">
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} preview`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className="relative aspect-video overflow-hidden bg-gray-50 border-b border-gray-200 flex flex-col items-center justify-center p-6">
+                    <div className="w-11 h-11 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-accent-primary mb-2.5">
+                      <CalendarCheck className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <span className="text-xs font-mono uppercase tracking-wider text-gray-700">
+                      Hospitality &amp; Booking
+                    </span>
+                  </div>
+                )}
+
+                <div className="p-5 flex flex-col flex-grow">
+                  {project.isProfessional && (
+                    <span className="inline-block w-fit mb-2 px-2 py-0.5 bg-gray-100 text-gray-700 text-xs font-semibold uppercase rounded">
+                      Client Project
+                    </span>
+                  )}
+
+                  <h3 className="text-lg font-display font-bold text-black mb-2">
+                    {project.title}
+                  </h3>
+
+                  <p className="text-gray-700 text-sm mb-4 flex-grow leading-relaxed">
+                    {project.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 bg-gray-50 text-gray-700 text-xs font-medium rounded border border-gray-200"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {project.github ? (
                     <Link
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-accent-primary text-sm font-display font-semibold hover:text-accent-secondary transition-colors inline-flex items-center"
+                      className="mt-auto pt-3 border-t border-gray-100 inline-flex items-center gap-1.5 text-accent-primary text-sm font-display font-semibold hover:text-accent-secondary transition-colors"
                     >
-                      View on GitHub
-                      <svg className="ml-1 w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                      </svg>
+                      <GithubIcon />
+                      <span>View on GitHub</span>
                     </Link>
+                  ) : (
+                    <p className="mt-auto pt-3 border-t border-gray-100 text-xs font-mono text-gray-600">
+                      {project.isProfessional ? "Client Project · Private Codebase" : "Private Repository"}
+                    </p>
                   )}
                 </div>
-                </div>
-              </FadeUp>
+              </article>
             ))}
           </div>
         </div>

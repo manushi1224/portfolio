@@ -1,67 +1,103 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { Mail, MailOpen } from "lucide-react";
-import FadeUp from "../ui/FadeUp";
+import { Check, Copy, Mail, MailOpen } from "lucide-react";
+
+const EMAIL = "manushi2003@gmail.com";
 
 function ContactSection() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Fallback for older/restricted clipboards
+      const textArea = document.createElement("textarea");
+      textArea.value = EMAIL;
+      textArea.style.position = "fixed";
+      textArea.style.opacity = "0";
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textArea);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    }
+  };
+
   return (
     <section className="container-md">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        {/* Content */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        {/* Left: Copy & direct links */}
         <div>
           <h2 className="text-4xl lg:text-5xl font-display font-bold text-black mb-4">
             Let&apos;s Work Together
           </h2>
-          <div className="w-16 h-1 bg-accent-primary rounded-full mb-6"></div>
-          
-          <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-            I&apos;m always interested in hearing about new projects and opportunities.
-            Whether you have a question or just want to say hello, feel free to 
-            reach out. I&apos;ll do my best to respond as soon as possible.
+
+          <p className="text-lg text-gray-700 mb-8 leading-relaxed max-w-xl">
+            I&apos;m open to full-stack engineering roles, AI-integrated products,
+            and scalable backend collaborations. Reach out directly by email or
+            connect on GitHub and LinkedIn.
           </p>
 
-          {/* Contact Methods */}
-          <div className="space-y-4 mb-8">
-            <div className="flex items-center gap-4">
-              <div className="w-11 h-11 rounded-lg bg-accent-primary/10 text-accent-primary flex items-center justify-center flex-shrink-0">
-                <Mail className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-sm text-gray-500 font-mono uppercase">Email</p>
-                <Link 
-                  href="mailto:manushi2003@gmail.com"
-                  className="text-lg font-semibold text-black hover:text-accent-primary transition-colors"
-                >
-                  manushi2003@gmail.com
-                </Link>
-              </div>
+          {/* Direct Email + Copy */}
+          <div className="mb-8">
+            <p className="text-xs text-gray-600 font-mono uppercase tracking-wider mb-2">
+              Email
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href={`mailto:${EMAIL}`}
+                className="inline-flex items-center gap-2.5 text-lg font-semibold text-black hover:text-accent-primary transition-colors"
+              >
+                <span className="w-10 h-10 rounded-lg bg-accent-primary/10 text-accent-primary flex items-center justify-center flex-shrink-0">
+                  <Mail className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span>{EMAIL}</span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-lg border border-gray-300 text-gray-800 hover:border-black hover:text-black transition-colors"
+                aria-label="Copy email address to clipboard"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-4 h-4 text-accent-success" aria-hidden="true" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4" aria-hidden="true" />
+                    <span>Copy Email</span>
+                  </>
+                )}
+              </button>
+              <span className="sr-only" aria-live="polite">
+                {copied ? "Email address copied to clipboard" : ""}
+              </span>
             </div>
-            
-            {/* <div className="flex items-center gap-4">
-              <span className="text-accent-primary text-2xl">📱</span>
-              <div>
-                <p className="text-sm text-gray-500 font-mono uppercase">Phone</p>
-                <Link 
-                  href="tel:+919876543210"
-                  className="text-lg font-semibold text-black hover:text-accent-primary transition-colors"
-                >
-                  +91 9876543210
-                </Link>
-              </div>
-            </div> */}
           </div>
 
           {/* Social Links */}
           <div className="space-y-3">
-            <p className="text-sm font-mono text-gray-500 uppercase">Connect With Me</p>
-            <div className="flex gap-4">
+            <p className="text-xs font-mono text-gray-600 uppercase tracking-wider">
+              Connect
+            </p>
+            <div className="flex flex-wrap gap-3">
               <Link
                 href="https://github.com/manushi1224"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 bg-gray-900 text-white font-display font-semibold rounded-lg hover:bg-black hover:text-white transition-colors flex items-center gap-2"
+                className="px-5 py-2.5 bg-gray-900 text-white font-display font-semibold rounded-lg hover:bg-black hover:text-white transition-colors inline-flex items-center gap-2 text-sm"
               >
-                GitHub
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <span>GitHub</span>
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     fillRule="evenodd"
                     clipRule="evenodd"
@@ -69,15 +105,15 @@ function ContactSection() {
                   />
                 </svg>
               </Link>
-              
+
               <Link
                 href="https://www.linkedin.com/in/manushi-oza-704594231/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 border-2 border-black text-black font-display font-semibold rounded-lg hover:bg-black hover:text-white transition-colors flex items-center gap-2"
+                className="px-5 py-2.5 border-2 border-black text-black font-display font-semibold rounded-lg hover:bg-black hover:text-white transition-colors inline-flex items-center gap-2 text-sm"
               >
-                LinkedIn
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <span>LinkedIn</span>
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
                 </svg>
               </Link>
@@ -85,47 +121,46 @@ function ContactSection() {
           </div>
         </div>
 
-        {/* Right side: Visual element */}
-        <div className="hidden lg:flex items-center justify-center">
-          <div className="relative w-full aspect-square max-w-md">
-            {/* Decorative background elements */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-accent-primary rounded-full opacity-10 blur-3xl"></div>
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-accent-secondary rounded-full opacity-10 blur-2xl"></div>
-            
-            {/* Main content box */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <FadeUp>
-                <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 text-center space-y-6 shadow-lg">
-                <div className="w-16 h-16 mx-auto rounded-2xl bg-accent-primary/10 text-accent-primary flex items-center justify-center">
-                  <MailOpen className="w-8 h-8" aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-display font-bold text-black mb-2">
-                    Ready to Collaborate?
-                  </h3>
-                  <p className="text-gray-600">
-                    I respond to all inquiries within 24 hours
-                  </p>
-                </div>
-                <Link
-                  href="mailto:manushi2003@gmail.com"
-                  className="inline-flex items-center justify-center px-8 py-3 bg-accent-primary text-white font-display font-semibold rounded-lg hover:bg-accent-secondary hover:text-white transition-colors w-full"
-                >
-                  Send Email
-                </Link>
-                </div>
-              </FadeUp>
+        {/* Right: Primary Contact Card (visible on mobile & desktop) */}
+        <div className="flex items-center justify-center lg:justify-end">
+          <div className="w-full max-w-md bg-gray-50 border border-gray-200 rounded-2xl p-8 text-center space-y-5">
+            <div className="w-14 h-14 mx-auto rounded-xl bg-accent-primary/10 text-accent-primary flex items-center justify-center">
+              <MailOpen className="w-7 h-7" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 className="text-xl font-display font-bold text-black mb-2">
+                Ready to Collaborate?
+              </h3>
+              <p className="text-gray-700 text-sm">
+                I respond to all inquiries within 24 hours.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link
+                href={`mailto:${EMAIL}`}
+                className="flex-1 inline-flex items-center justify-center px-6 py-3 bg-accent-primary text-white font-display font-semibold rounded-lg hover:bg-accent-secondary hover:text-white transition-colors text-sm"
+              >
+                Send Email
+              </Link>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-3 border-2 border-black text-black font-display font-semibold rounded-lg hover:bg-black hover:text-white transition-colors text-sm"
+              >
+                {copied ? <Check className="w-4 h-4" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
+                <span>{copied ? "Copied" : "Copy"}</span>
+              </button>
             </div>
           </div>
         </div>
       </div>
 
       {/* Footer */}
-      <div className="mt-16 pt-8 border-t border-gray-200 text-center">
-        <p className="text-gray-500 text-sm">
-          © 2026 Manushi Oza. Designed & built with React & Next.js
+      <footer className="mt-16 pt-8 border-t border-gray-200 text-center">
+        <p className="text-gray-600 text-sm">
+          © 2026 Manushi Oza. Built with React &amp; Next.js.
         </p>
-      </div>
+      </footer>
     </section>
   );
 }

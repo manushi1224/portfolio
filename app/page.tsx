@@ -13,29 +13,29 @@ export default function Home() {
       <main className="min-h-screen bg-white">
         {/* Hero Section */}
         <HeroSection />
-        
+
         {/* About Section */}
-        <div id="about" className="section-padding bg-white">
+        <div id="about" className="scroll-mt-20 section-padding bg-white">
           <AboutSection />
         </div>
-        
+
         {/* Projects/Work Section */}
-        <div id="work" className="section-padding bg-gray-50">
+        <div id="work" className="scroll-mt-20 section-padding bg-gray-50">
           <Projects />
         </div>
-        
+
         {/* Tech Stack Section */}
-        <div id="skills" className="section-padding bg-white">
+        <div id="skills" className="scroll-mt-20 section-padding bg-white">
           <TechStack />
         </div>
-        
+
         {/* Experience Section */}
-        <div id="experience" className="section-padding bg-gray-50">
+        <div id="experience" className="scroll-mt-20 section-padding bg-gray-50">
           <Experience />
         </div>
-        
+
         {/* Contact Section */}
-        <div id="contact" className="section-padding bg-white">
+        <div id="contact" className="scroll-mt-20 section-padding bg-white">
           <ContactSection />
         </div>
       </main>

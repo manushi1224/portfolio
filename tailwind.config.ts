@@ -31,7 +31,7 @@ const config: Config = {
         },
         // Bold accent colors
         accent: {
-          primary: "#ff6b35", // Warm orange-red for primary CTAs
+          primary: "#c84312", // WCAG AA burnt vermilion (~4.9:1 on white)
           secondary: "#004e89", // Deep ocean blue for secondary
           highlight: "#f7931e", // Bold gold for highlights
           success: "#06a77d", // Teal for success states

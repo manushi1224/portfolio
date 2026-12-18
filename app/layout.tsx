@@ -22,11 +22,22 @@ const spaceMono = Space_Mono({
 
 export const metadata: Metadata = {
   title: "Manushi Oza — Full-Stack Developer",
-  description: "Full-stack developer specializing in modern web applications. Explore my work, experience, and tech stack.",
-  keywords: ["developer", "portfolio", "full-stack", "React", "Next.js"],
+  description:
+    "Full-stack developer with 3 years of experience building production web apps, Go backend services, and AI/RAG-powered systems.",
+  keywords: [
+    "Manushi Oza",
+    "Full-Stack Developer",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Go",
+    "RAG",
+    "Semantic Search",
+  ],
   openGraph: {
-    title: "Manushi Oza",
-    description: "Full-stack developer",
+    title: "Manushi Oza — Full-Stack Developer",
+    description:
+      "Full-stack developer building production web applications, Go services, and AI-powered search systems.",
     type: "website",
   },
 };
@@ -39,7 +50,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${outfit.variable} ${dmSans.variable} ${spaceMono.variable} bg-white font-sans text-gray-900 scroll-smooth`}
+        className={`${outfit.variable} ${dmSans.variable} ${spaceMono.variable} bg-white font-sans text-gray-900`}
       >
         {children}
       </body>
