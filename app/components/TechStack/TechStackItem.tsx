@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import style from "./TechStack.module.css";
 
 const TechStackItem = ({
@@ -6,8 +7,8 @@ const TechStackItem = ({
   IconColorComponent,
 }: {
   name: string;
-  IconComponent: () => JSX.Element;
-  IconColorComponent: () => JSX.Element;
+  IconComponent: () => ReactElement;
+  IconColorComponent: () => ReactElement;
 }) => {
   return (
     <div className="grid grid-rows-2 gap-4">
